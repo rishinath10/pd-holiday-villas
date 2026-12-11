@@ -22,7 +22,7 @@ export const HomeBentoGrid: React.FC<Props> = ({ villas, favorites, onToggleFavo
           Balinese Architecture Collection
         </span>
         <h2 className="font-['EB_Garamond',serif] text-2xl sm:text-4xl font-bold text-[#1A2A2B]">Featured Villas</h2>
-        <p className="text-sm text-slate-600 mt-2 max-w-2xl mx-auto">Hand-picked Balinese-inspired coastal retreats featuring private stone pools, carved teakwood, and sunset vistas.</p>
+        <p className="text-sm text-slate-600 mt-2 max-w-2xl mx-auto">Five private villas in Port Dickson, each with its own pool, beachfront or a short walk from the sand.</p>
       </div>
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
         {featured.map((villa) => (

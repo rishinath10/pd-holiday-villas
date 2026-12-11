@@ -10,8 +10,8 @@ export const HomeHouseRulesSection: React.FC<Props> = ({ onNavigateToRules }) =>
     { icon: Clock, title: 'Check-in / Check-out', desc: 'Check-in from 3:00 PM, check-out by 12:00 PM noon.', color: 'text-[#2EB5B2]', bg: 'bg-[#2EB5B2]/10' },
     { icon: ShieldCheck, title: 'Security Deposit', desc: 'RM 1,000 for The Bay, Bella Vista & Sounds of the Sea. RM 500 for Nuri & Bird\'s Nest.', color: 'text-emerald-600', bg: 'bg-emerald-50' },
     { icon: Users, title: 'Maximum Occupancy', desc: 'Strict capacity per villa. All overnight guests must be registered.', color: 'text-[#103752]', bg: 'bg-slate-100' },
-    { icon: Droplets, title: 'Swimming Pool', desc: 'Pool hours 8 AM – 10 PM. Children under 12 must be supervised.', color: 'text-[#FF7E5F]', bg: 'bg-[#FF7E5F]/10' },
-    { icon: Music, title: 'Quiet Hours', desc: 'Quiet hours 10:30 PM – 8:00 AM. Residential neighbourhood — please be considerate.', color: 'text-[#FFB800]', bg: 'bg-[#FFB800]/10' },
+    { icon: Droplets, title: 'Swimming Pool', desc: 'Pools are 1.2–1.5 m deep with no gate. Children must be supervised at all times.', color: 'text-[#FF7E5F]', bg: 'bg-[#FF7E5F]/10' },
+    { icon: Music, title: 'Quiet Hours', desc: 'Quiet hours apply at every villa (usually from 10 PM). See each villa’s rules.', color: 'text-[#FFB800]', bg: 'bg-[#FFB800]/10' },
   ];
 
   return (

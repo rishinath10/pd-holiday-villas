@@ -1,5 +1,6 @@
 import React, { useState, useEffect, useMemo, useRef } from 'react';
-import { X, CheckCircle, RefreshCw, Plus, Star, MapPin, Users, Calendar, Phone, Search, LogOut, AlertCircle, Trash2, Edit3, Save, Link, ChevronLeft, ChevronRight, ArrowLeft, Upload, GripVertical, Image } from 'lucide-react';
+import { waLink, hostPaymentMessage, hostConfirmedMessage, holdHoursLeft } from '../lib/whatsapp';
+import { X, CheckCircle, RefreshCw, Plus, Star, MapPin, Users, Calendar, Phone, Search, LogOut, AlertCircle, Trash2, Edit3, Save, Link, ChevronLeft, ChevronRight, ArrowLeft, Upload, GripVertical, Image, MessageCircle } from 'lucide-react';
 import { adminLogin, adminLogout, adminGetMe, adminFetchBookings, adminUpdateBookingStatus, adminCreateBooking, adminUpdateVilla, adminSyncIcal, adminDeleteBooking, adminFetchDatePrices, adminSetDatePrices, adminDeleteDatePrices, adminAddIcalSource, adminDeleteIcalSource, adminUploadVillaImages, adminDeleteVillaImage, adminReorderVillaImages } from '../api';
 import type { Villa, Booking, AdminUser, DatePrice } from '../types';
 
@@ -100,9 +101,18 @@ function AdminDashboardModal({ isOpen, onClose, villas, onVillasChanged }: Props
 
   const notify = (msg: string) => { setNotification(msg); setTimeout(() => setNotification(''), 4000); };
 
-  const handleStatusChange = async (id: string, status: string) => {
-    try { const u = await adminUpdateBookingStatus(id, status); setBookings(p => p.map(b => b._id === id ? u : b)); notify(`Status → ${status}`); }
-    catch { notify('Failed to update status.'); }
+  const handleStatusChange = async (id: string, status: string): Promise<boolean> => {
+    try { const u = await adminUpdateBookingStatus(id, status); setBookings(p => p.map(b => b._id === id ? u : b)); notify(`Status → ${status}`); return true; }
+    catch (err) { notify(err instanceof Error ? err.message : 'Failed to update status.'); return false; }
+  };
+
+  // Confirm, then hand the host a ready-made WhatsApp message to the guest.
+  // The tab is opened inside the click so the browser does not block it.
+  const handleConfirmAndNotify = async (b: Booking) => {
+    const w = b.guestPhone ? window.open('', '_blank') : null;
+    const ok = await handleStatusChange(b._id, 'Confirmed');
+    if (ok && w) w.location.href = waLink(b.guestPhone, hostConfirmedMessage(b));
+    else w?.close();
   };
 
   const handleDeleteBooking = async (id: string, ref: string) => {
@@ -529,6 +539,18 @@ function AdminDashboardModal({ isOpen, onClose, villas, onVillasChanged }: Props
                       </div>
                       <div className="flex flex-col items-end gap-2 shrink-0">
                         <span className="font-bold text-lg">RM{b.totalPrice.toLocaleString()}</span>
+                        {b.status === 'Pending' && b.source === 'Direct' && (
+                          <span className={`text-[10px] font-bold ${holdHoursLeft(b) > 0 ? 'text-amber-600' : 'text-red-600'}`}>{holdHoursLeft(b) > 0 ? `Dates held ${holdHoursLeft(b)}h more` : 'Hold expired: dates released'}</span>
+                        )}
+                        {b.status === 'Pending' && b.guestPhone && (
+                          <a href={waLink(b.guestPhone, hostPaymentMessage(b))} target="_blank" rel="noopener noreferrer" className="px-3 py-1.5 rounded-lg bg-[#25D366] hover:bg-[#1EBE5D] text-white text-xs font-bold flex items-center gap-1 transition-colors"><MessageCircle className="w-3 h-3" />Ask for payment</a>
+                        )}
+                        {b.status === 'Pending' && (
+                          <button onClick={() => handleConfirmAndNotify(b)} className="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold flex items-center gap-1 transition-colors"><CheckCircle className="w-3 h-3" />Paid: confirm and notify guest</button>
+                        )}
+                        {b.status !== 'Pending' && b.guestPhone && (
+                          <a href={waLink(b.guestPhone, '')} target="_blank" rel="noopener noreferrer" className="px-3 py-1.5 rounded-lg bg-[#25D366]/10 hover:bg-[#25D366]/20 text-[#128C4B] text-xs font-bold flex items-center gap-1 border border-[#25D366]/40 transition-colors"><MessageCircle className="w-3 h-3" />WhatsApp guest</a>
+                        )}
                         <select value={b.status} onChange={e => handleStatusChange(b._id, e.target.value)} className="px-2 py-1 rounded-lg border border-slate-200 text-xs bg-white">{['Pending', 'Confirmed', 'Checked-In', 'Completed', 'Cancelled'].map(s => <option key={s} value={s}>{s}</option>)}</select>
                         <button onClick={() => handleDeleteBooking(b._id, b.bookingRef)} className="px-3 py-1.5 rounded-lg bg-red-50 hover:bg-red-100 text-red-600 text-xs font-bold flex items-center gap-1 border border-red-200 transition-colors"><Trash2 className="w-3 h-3" />Delete</button>
                       </div>

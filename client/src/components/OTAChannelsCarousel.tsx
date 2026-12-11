@@ -75,9 +75,8 @@ export const OTAChannelsCarousel: React.FC = () => {
                   <div>
                     <div className="flex items-center gap-1.5">
                       <span className="font-['Jost',sans-serif] font-black text-base tracking-tight text-[#FF5A5F]">airbnb</span>
-                      <span className="text-[9px] font-extrabold bg-[#FF5A5F]/10 text-[#FF5A5F] px-1.5 py-0.5 rounded uppercase">Superhost</span>
-                    </div>
-                    <div className="text-[11px] text-slate-500 font-medium">4.92 ★ Guest Favorite</div>
+                                          </div>
+                    <div className="text-[11px] text-slate-500 font-medium">4.7 ★ average · 157 reviews</div>
                   </div>
                 </div>
 
@@ -88,7 +87,7 @@ export const OTAChannelsCarousel: React.FC = () => {
                     <div className="flex items-center gap-1.5">
                       <span className="font-['Jost',sans-serif] font-black text-base tracking-tight text-[#003580]">Booking<span className="text-[#00BAF2]">.com</span></span>
                     </div>
-                    <div className="text-[11px] text-slate-500 font-medium"><span className="text-[#003580] font-bold">9.6 / 10</span> Exceptional Partner</div>
+                    <div className="text-[11px] text-slate-500 font-medium">Also listed on Booking.com</div>
                   </div>
                 </div>
 

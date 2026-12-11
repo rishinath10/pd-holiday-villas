@@ -1,6 +1,7 @@
 import Booking from '../models/Booking.js';
 import IcalBlock from '../models/IcalBlock.js';
 import { Types } from 'mongoose';
+import { blockingStatusFilter } from './bookingHold.js';
 
 export async function checkOverlap(
   villaId: Types.ObjectId | string,
@@ -10,7 +11,7 @@ export async function checkOverlap(
 ): Promise<{ hasOverlap: boolean; conflictSource?: string }> {
   const bookingQuery: Record<string, unknown> = {
     villa: villaId,
-    status: { $in: ['Pending', 'Confirmed', 'Checked-In'] },
+    ...blockingStatusFilter(),
     checkIn: { $lt: checkOut },
     checkOut: { $gt: checkIn },
   };

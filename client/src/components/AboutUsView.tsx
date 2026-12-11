@@ -70,15 +70,11 @@ export const AboutUsView: React.FC = () => {
             to themselves.
           </p>
           <p>
-            That shaped how the villas were designed. Each one takes its cues from Balinese
-            resort architecture: pools finished in volcanic Sukabumi stone, hand-carved teakwood
-            pavilions, open-air living that suits the coastal climate rather than fighting it.
-            The result is five distinct properties across{' '}
-            <strong className="text-[#1A2A2B] font-semibold">Teluk Kemang</strong>,{' '}
-            <strong className="text-[#1A2A2B] font-semibold">Pantai Cahaya Negeri</strong>, and{' '}
-            <strong className="text-[#1A2A2B] font-semibold">Tanjung Tuan</strong> — from
-            Bird&rsquo;s Nest, an intimate retreat for four, up to The Bay, a beachfront estate
-            built for large family gatherings.
+            The result is five distinct properties along the{' '}
+            <strong className="text-[#1A2A2B] font-semibold">Port Dickson</strong> coast, each
+            beachfront or a short walk from the sand — from Bird&rsquo;s Nest, a private
+            Balinese-inspired bungalow for families of up to 12, to The Bay, a seafront villa
+            built for gatherings of 30.
           </p>
           <p>
             We host every stay ourselves. Manager Jeff and the team handle enquiries directly,
@@ -90,7 +86,7 @@ export const AboutUsView: React.FC = () => {
 
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 mt-7">
           {[
-            { icon: Waves, title: 'Balinese-inspired', body: 'Sukabumi stone pools and hand-carved teakwood, designed for the coast.' },
+            { icon: Waves, title: 'By the sea', body: 'Every villa has its own pool and is beachfront or a short walk from the beach.' },
             { icon: Building2, title: 'Privately owned', body: 'Five villas, all operated by us — never sub-let or agency-managed.' },
             { icon: ShieldCheck, title: 'A registered company', body: 'An SSM-registered Sdn. Bhd., accountable under Malaysian law.' },
           ].map(({ icon: Icon, title, body }) => (

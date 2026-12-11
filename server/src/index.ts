@@ -10,6 +10,7 @@ import path from 'path';
 import { fileURLToPath } from 'url';
 import publicRoutes from './routes/public.js';
 import adminRoutes from './routes/admin.js';
+import { applyListingContent } from './utils/applyListings.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -131,6 +132,13 @@ async function start() {
   } catch (err) {
     console.error('MongoDB connection failed:', err);
     process.exit(1);
+  }
+
+  // A failure here must not keep the site down: log it and serve what is stored.
+  try {
+    await applyListingContent();
+  } catch (err) {
+    console.error('Applying listing content failed:', err);
   }
 
   app.listen(PORT, () => {

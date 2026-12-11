@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { ratingText } from '../lib/rating';
 import { Sparkles, ArrowRight, Waves, ShieldCheck, MapPin, Eye, MessageCircle, Star } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
 import { trackWhatsAppClick } from '../lib/analytics';
@@ -40,26 +41,26 @@ export const HeroSection: React.FC<Props> = ({ villas, onExploreVillas, onOpenCo
           <div className="lg:col-span-7 space-y-3.5 sm:space-y-5">
             <div className="inline-flex flex-wrap items-center gap-1.5 sm:gap-2 px-3 py-1.5 rounded-full bg-white/10 backdrop-blur-md text-white text-[10.5px] sm:text-xs font-bold border border-white/15">
               <span className="w-2 h-2 rounded-full bg-[#25D366] animate-pulse" />
-              <span className="text-[#FFECA8]">{language === 'ms' ? '5 Vila Berkonsepkan Bali' : '5 Balinese Beach Villas'}</span>
+              <span className="text-[#FFECA8]">{language === 'ms' ? '5 Vila Kolam Peribadi' : '5 Private Pool Villas'}</span>
               <span className="text-white/30 hidden xs:inline">&bull;</span>
               <span className="text-white/90">{language === 'ms' ? '0% Caj Tempahan Terus' : '0% Direct Booking Fee'}</span>
             </div>
 
             <h1 className="font-['EB_Garamond',serif] text-3xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-white leading-[1.1]">
-              {language === 'ms' ? 'Vila Berkonsepkan Bali Tepi Pantai' : 'Balinese-Inspired Beach Villas in'}{' '}
+              {language === 'ms' ? 'Vila Kolam Peribadi & Tepi Pantai di' : 'Private Pool & Beach Villas in'}{' '}
               <span className="bg-gradient-to-r from-[#FF7E5F] via-[#FEB47B] to-[#FFB800] bg-clip-text text-transparent italic [-webkit-backface-visibility:hidden] [backface-visibility:hidden]">Port Dickson</span>
             </h1>
 
             <p className="text-[13px] sm:text-base text-white/90 font-medium leading-relaxed max-w-xl">
               {language === 'ms'
-                ? 'Koleksi 5 buah vila peribadi berkonsepkan Bali eksklusif di Teluk Kemang & Pantai Cahaya Negeri. Dilengkapi kolam batu Sukabumi semula jadi, ukiran kayu jati mewah, dan akses terus ke pantai.'
-                : 'Direct reservations for 5 authentic Balinese-inspired private holiday villas across Teluk Kemang & Pantai Cahaya Negeri. Featuring volcanic Sukabumi stone pools, hand-carved teakwood pavilions, and direct sunset beach access.'}
+                ? 'Tempah terus 5 buah vila peribadi di Port Dickson — tepi pantai atau beberapa minit ke pantai, setiap satu dengan kolam renang sendiri. Sesuai untuk keluarga dan kumpulan 12 hingga 30 orang.'
+                : 'Book direct for 5 private holiday villas in Port Dickson — beachfront or a short walk from the sand, each with its own pool. Made for families and groups of 12 to 30.'}
             </p>
 
             <div className="grid grid-cols-3 gap-1.5 sm:gap-2.5 pt-0.5">
               {[
-                { icon: Waves, label: language === 'ms' ? 'Konsep Bali' : 'Balinese', sub: language === 'ms' ? 'Kayu Jati' : 'Teak & Stone', color: 'text-[#FF7E5F]', bg: 'bg-[#FF7E5F]/20' },
-                { icon: Sparkles, label: language === 'ms' ? 'Kolam Batu' : 'Stone Pool', sub: language === 'ms' ? 'Sukabumi' : 'Private Pool', color: 'text-[#2EB5B2]', bg: 'bg-[#2EB5B2]/20' },
+                { icon: Waves, label: language === 'ms' ? 'Tepi Pantai' : 'Beachside', sub: language === 'ms' ? '1–2 min' : '0–2 min walk', color: 'text-[#FF7E5F]', bg: 'bg-[#FF7E5F]/20' },
+                { icon: Sparkles, label: language === 'ms' ? 'Kolam' : 'Pool', sub: language === 'ms' ? 'Peribadi' : 'Private', color: 'text-[#2EB5B2]', bg: 'bg-[#2EB5B2]/20' },
                 { icon: ShieldCheck, label: language === 'ms' ? 'Jimat ~18%' : 'Save ~18%', sub: language === 'ms' ? '0% Caj Web' : 'Direct Price', color: 'text-emerald-400', bg: 'bg-emerald-500/20' },
               ].map(({ icon: Icon, label, sub, color, bg }) => (
                 <div key={label} className="p-2 sm:p-2.5 rounded-xl sm:rounded-2xl bg-white/5 backdrop-blur-sm border border-white/10 flex flex-col sm:flex-row items-center text-center sm:text-left gap-1 sm:gap-2">
@@ -85,7 +86,7 @@ export const HeroSection: React.FC<Props> = ({ villas, onExploreVillas, onOpenCo
               <div className="flex items-center justify-between">
                 <span className="px-3 py-1 rounded-full bg-[#ffdad2]/80 text-[#a53b22] text-[10.5px] font-bold uppercase tracking-wider">Sleeps {currentVilla.sleepsCount}</span>
                 <div className="flex items-center gap-1 bg-black/30 backdrop-blur-sm px-2 py-0.5 rounded-full border border-white/10 text-xs font-bold text-[#FFB800]">
-                  <Star className="w-3.5 h-3.5 fill-[#FFB800]" /><span className="text-white">{currentVilla.rating}</span><span className="text-white/60 text-[10px]">({currentVilla.reviewsCount})</span>
+                  <Star className="w-3.5 h-3.5 fill-[#FFB800]" /><span className="text-white">{ratingText(currentVilla).score}</span><span className="text-white/60 text-[10px]">{ratingText(currentVilla).detail}</span>
                 </div>
               </div>
 

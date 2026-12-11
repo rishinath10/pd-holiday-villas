@@ -1,4 +1,5 @@
 import React from 'react';
+import { ratingText } from '../lib/rating';
 import { Heart, Star, ExternalLink } from 'lucide-react';
 import type { Villa } from '../types';
 import { useLanguage } from '../context/LanguageContext';
@@ -25,7 +26,7 @@ export const VillaCard: React.FC<VillaCardProps> = ({ villa, isFavorite, onToggl
           </button>
           <div className="absolute top-3 right-3 px-2.5 py-1 rounded-full bg-white/90 backdrop-blur-xs shadow-md flex items-center gap-1 text-xs font-bold text-[#1A2A2B]">
             <Star className="w-3.5 h-3.5 fill-[#FFB800] text-[#FFB800]" />
-            <span>{villa.rating.toFixed(1)}</span>
+            <span>{ratingText(villa).score}</span>
           </div>
         </div>
         <div className="flex items-center gap-2 mt-4 mb-3">

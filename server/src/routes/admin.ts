@@ -143,6 +143,19 @@ router.patch('/bookings/:id/status', requireAuth, async (req: AuthRequest, res: 
       return;
     }
 
+    // Confirming a held booking: its 48-hour hold may have lapsed and the dates
+    // been taken since, so re-check before turning it into a firm booking.
+    if (status === 'Confirmed' || status === 'Checked-In') {
+      const current = await Booking.findById(req.params.id);
+      if (current && current.status === 'Pending') {
+        const { hasOverlap, conflictSource } = await checkOverlap(String(current.villa), current.checkIn, current.checkOut, String(current._id));
+        if (hasOverlap) {
+          res.status(409).json({ error: `Cannot confirm: dates now taken (${conflictSource})` });
+          return;
+        }
+      }
+    }
+
     const booking = await Booking.findByIdAndUpdate(
       req.params.id,
       { status },
@@ -227,7 +240,7 @@ router.post('/bookings', requireAuth, async (req: AuthRequest, res: Response) =>
 
 router.patch('/villas/:id', requireAuth, async (req: AuthRequest, res: Response) => {
   try {
-    const allowedFields = ['pricePerNight', 'securityDeposit', 'title', 'tagline', 'description', 'fullDescription', 'amenities', 'highlights', 'sleepsCount', 'bedrooms', 'bathrooms', 'location', 'distanceToBeach', 'images', 'icalImportUrls', 'category', 'badgeCategory', 'googleLink'];
+    const allowedFields = ['pricePerNight', 'securityDeposit', 'title', 'tagline', 'description', 'fullDescription', 'amenities', 'highlights', 'sleepsCount', 'bedrooms', 'bathrooms', 'location', 'distanceToBeach', 'images', 'icalImportUrls', 'category', 'badgeCategory', 'googleLink', 'houseRules', 'bedsSummary', 'checkInTime', 'checkOutTime', 'airbnbUrl', 'rating', 'reviewsCount'];
     const updates: Record<string, unknown> = {};
     for (const field of allowedFields) {
       if (req.body[field] !== undefined) {

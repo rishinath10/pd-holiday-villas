@@ -1,4 +1,5 @@
 import React from 'react';
+import { ratingText } from '../lib/rating';
 import { X, Heart, Star, MapPin } from 'lucide-react';
 import { useModal } from '../hooks/useModal';
 import type { Villa } from '../types';
@@ -42,7 +43,7 @@ export const FavoritesDrawer: React.FC<Props> = ({ isOpen, onClose, favoriteVill
                   <div className="flex items-center gap-2 mt-1.5">
                     <span className="font-bold text-sm">RM{v.pricePerNight}</span>
                     <span className="text-xs text-slate-400">/night</span>
-                    <div className="ml-auto flex items-center gap-0.5 text-xs"><Star className="w-3 h-3 fill-[#FFB800] text-[#FFB800]" />{v.rating}</div>
+                    <div className="ml-auto flex items-center gap-0.5 text-xs"><Star className="w-3 h-3 fill-[#FFB800] text-[#FFB800]" />{ratingText(v).score}</div>
                   </div>
                 </div>
                 <button onClick={() => onRemoveFavorite(v.slug)} className="self-start p-1 text-slate-400 hover:text-red-500"><X className="w-4 h-4" /></button>

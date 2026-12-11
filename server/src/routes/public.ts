@@ -5,6 +5,7 @@ import Booking from '../models/Booking.js';
 import IcalBlock from '../models/IcalBlock.js';
 import DatePrice from '../models/DatePrice.js';
 import { generateBookingRef } from '../utils/bookingRef.js';
+import { blockingStatusFilter } from '../utils/bookingHold.js';
 import { checkOverlap } from '../utils/overlapCheck.js';
 import { quoteStay } from '../utils/pricing.js';
 import { asString, asEmail, asPhone, asInt, asDate, startOfUTCDay } from '../utils/validate.js';
@@ -79,7 +80,7 @@ router.get('/villas/:slug/availability', async (req: Request, res: Response) => 
 
     const bookings = await Booking.find({
       villa: villa._id,
-      status: { $in: ['Pending', 'Confirmed', 'Checked-In'] },
+      ...blockingStatusFilter(),
       checkIn: { $lt: to },
       checkOut: { $gt: from },
     }).select('checkIn checkOut source');
@@ -197,7 +198,8 @@ router.post('/bookings', bookingLimiter, async (req: Request, res: Response) => 
       cleaningFee: quote.cleaningFee,
       serviceFee: quote.serviceFee,
       securityDeposit: villa.securityDeposit,
-      status: 'Confirmed',
+      // Held, not confirmed: the host confirms once payment is arranged on WhatsApp.
+      status: 'Pending',
       source: 'Direct',
     });
 
@@ -274,7 +276,7 @@ router.get('/villas/:slug/calendar.ics', async (req: Request, res: Response) => 
 
     const bookings = await Booking.find({
       villa: villa._id,
-      status: { $in: ['Confirmed', 'Checked-In'] },
+      ...blockingStatusFilter(),
     });
 
     const calendar = icalGenerator({ name: `${villa.title} - PD Holiday Villas` });

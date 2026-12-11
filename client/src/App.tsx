@@ -29,7 +29,7 @@ import type { Villa, Booking } from './types';
 const AdminDashboardModal = lazy(() => import('./components/AdminDashboardModal'));
 
 const PAGE_TITLES: Record<string, string> = {
-  home: 'PD Holiday Villas | Balinese Beach Villas in Port Dickson',
+  home: 'PD Holiday Villas | Private Pool & Beachfront Villas in Port Dickson',
   villas: 'Our Villas | PD Holiday Villas',
   about: 'Port Dickson Guide | PD Holiday Villas',
   stories: 'Travel Stories | PD Holiday Villas',

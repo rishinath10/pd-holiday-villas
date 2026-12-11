@@ -31,6 +31,11 @@ export interface Villa {
     responseRate: string;
   };
   googleLink?: string;
+  bedsSummary?: string;
+  houseRules?: string[];
+  checkInTime?: string;
+  checkOutTime?: string;
+  airbnbUrl?: string;
   icalImportUrls?: IcalSource[];
 }
 
@@ -89,22 +94,16 @@ export interface IcalSource {
   url: string;
 }
 
-export interface GuestExperience {
+/** A real guest review quoted from Airbnb. */
+export interface GuestReview {
   id: string;
   guestName: string;
-  guestLocation: string;
-  avatar: string;
   villaId: string;
   villaTitle: string;
   rating: number;
-  stayDate: string;
-  stayType: 'Family Holiday' | 'Romantic Escape' | 'Friends Reunion' | 'Solo Recharge';
-  title: string;
+  reviewDate: string;
   quote: string;
-  highlightBadge: string;
-  guestPhoto?: string;
-  helpfulCount: number;
-  verifiedStay: boolean;
+  sourceUrl: string;
 }
 
 export interface TravelSpot {

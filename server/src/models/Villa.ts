@@ -37,6 +37,12 @@ export interface IVilla extends Document {
     responseRate: string;
   };
   googleLink?: string;
+  bedsSummary?: string;
+  houseRules: string[];
+  checkInTime?: string;
+  checkOutTime?: string;
+  airbnbUrl?: string;
+  contentVersion: number;
   icalImportUrls: IIcalSource[];
   icalExportToken: string;
   createdAt: Date;
@@ -80,6 +86,13 @@ const villaSchema = new Schema<IVilla>(
       responseRate: { type: String, default: '' },
     },
     googleLink: String,
+    bedsSummary: String,
+    houseRules: [String],
+    checkInTime: String,
+    checkOutTime: String,
+    airbnbUrl: String,
+    // Which version of data/listings.ts was last written to this villa.
+    contentVersion: { type: Number, default: 0 },
     icalImportUrls: [
       {
         source: { type: String, enum: ['airbnb', 'booking.com', 'agoda', 'other'] },

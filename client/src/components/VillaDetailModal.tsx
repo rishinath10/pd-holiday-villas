@@ -1,8 +1,10 @@
 import React, { useState, useEffect, useMemo } from 'react';
-import { X, Heart, Star, MapPin, Users, BedDouble, Bath, ShieldCheck, CheckCircle, Sparkles, AlertCircle } from 'lucide-react';
+import { X, Heart, Star, MapPin, Users, BedDouble, Bath, ShieldCheck, CheckCircle, Sparkles, AlertCircle, ChevronLeft, ChevronRight } from 'lucide-react';
 import { useModal } from '../hooks/useModal';
 import { VillaAvailabilityCalendar } from './VillaAvailabilityCalendar';
 import { createBooking, fetchDatePrices } from '../api';
+import { HOST_WHATSAPP, guestBookingMessage, waLink } from '../lib/whatsapp';
+import { ratingText } from '../lib/rating';
 import { trackBookingStarted } from '../lib/analytics';
 import type { Villa, Booking } from '../types';
 import { useLanguage } from '../context/LanguageContext';
@@ -98,6 +100,10 @@ export const VillaDetailModal: React.FC<Props> = ({ villa, isOpen, onClose, isFa
     }
     setSubmitting(true);
     trackBookingStarted(villa.slug, villa.title, totalPrice);
+    // Open the WhatsApp tab now, inside the click: browsers block a window opened
+    // after the booking request resolves. It is pointed at WhatsApp on success
+    // and closed on failure; the confirmation screen keeps a button as fallback.
+    const waWindow = window.open('', '_blank');
     try {
       const booking = await createBooking({
         villaSlug: villa.slug,
@@ -109,9 +115,11 @@ export const VillaDetailModal: React.FC<Props> = ({ villa, isOpen, onClose, isFa
         guestPhone: guestPhone.trim(),
         specialRequests: specialRequests.trim(),
       });
+      if (waWindow) waWindow.location.href = waLink(HOST_WHATSAPP, guestBookingMessage(booking));
       setCheckIn(''); setCheckOut(''); setGuests(1); setGuestName(''); setGuestEmail(''); setGuestPhone(''); setSpecialRequests('');
       onBookingConfirmed(booking);
     } catch (err: any) {
+      waWindow?.close();
       setError(err.message || 'Failed to create booking. Please try again.');
     } finally {
       setSubmitting(false);
@@ -138,11 +146,13 @@ export const VillaDetailModal: React.FC<Props> = ({ villa, isOpen, onClose, isFa
           {/* Gallery */}
           <div className="relative aspect-[16/9] rounded-2xl overflow-hidden bg-slate-100">
             <img src={villa.images[galleryIndex]?.url} alt={villa.images[galleryIndex]?.alt || villa.title} referrerPolicy="no-referrer" className="w-full h-full object-cover" />
-            <div className="absolute bottom-3 left-1/2 -translate-x-1/2 flex gap-1.5">
-              {villa.images.map((_, i) => (
-                <button key={i} onClick={() => setGalleryIndex(i)} className={`w-2.5 h-2.5 rounded-full transition-all ${i === galleryIndex ? 'bg-white scale-125' : 'bg-white/50'}`} />
-              ))}
-            </div>
+            {villa.images.length > 1 && (
+              <>
+                <button type="button" aria-label="Previous photo" onClick={() => setGalleryIndex((i) => (i - 1 + villa.images.length) % villa.images.length)} className="absolute left-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-white/90 hover:bg-white shadow-md flex items-center justify-center"><ChevronLeft className="w-5 h-5" /></button>
+                <button type="button" aria-label="Next photo" onClick={() => setGalleryIndex((i) => (i + 1) % villa.images.length)} className="absolute right-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-white/90 hover:bg-white shadow-md flex items-center justify-center"><ChevronRight className="w-5 h-5" /></button>
+                <div className="absolute bottom-3 right-3 px-2.5 py-1 rounded-full bg-black/60 text-white text-xs font-bold">{galleryIndex + 1} / {villa.images.length}</div>
+              </>
+            )}
           </div>
 
           {/* Info */}
@@ -150,10 +160,12 @@ export const VillaDetailModal: React.FC<Props> = ({ villa, isOpen, onClose, isFa
             <div className="flex items-center gap-2 bg-white rounded-xl p-3 border border-slate-100"><Users className="w-4 h-4 text-[#2EB5B2]" /><span className="text-sm"><strong>{villa.sleepsCount}</strong> {t.common.guests}</span></div>
             <div className="flex items-center gap-2 bg-white rounded-xl p-3 border border-slate-100"><BedDouble className="w-4 h-4 text-[#FF7E5F]" /><span className="text-sm"><strong>{villa.bedrooms}</strong> {t.common.bedrooms}</span></div>
             <div className="flex items-center gap-2 bg-white rounded-xl p-3 border border-slate-100"><Bath className="w-4 h-4 text-[#FFB800]" /><span className="text-sm"><strong>{villa.bathrooms}</strong> {t.common.bathrooms}</span></div>
-            <div className="flex items-center gap-2 bg-white rounded-xl p-3 border border-slate-100"><Star className="w-4 h-4 fill-[#FFB800] text-[#FFB800]" /><span className="text-sm"><strong>{villa.rating}</strong> ({villa.reviewsCount})</span></div>
+            <div className="flex items-center gap-2 bg-white rounded-xl p-3 border border-slate-100"><Star className="w-4 h-4 fill-[#FFB800] text-[#FFB800]" /><span className="text-sm"><strong>{ratingText(villa).score}</strong> {ratingText(villa).detail}</span></div>
           </div>
 
           <div className="flex items-center gap-2 text-sm text-slate-600"><MapPin className="w-4 h-4 text-[#FF7E5F] shrink-0" />{villa.location} &mdash; {villa.distanceToBeach}</div>
+
+          {villa.bedsSummary && <p className="text-xs font-semibold text-slate-500">{villa.bedsSummary}</p>}
 
           <p className="text-sm text-[#57423d] leading-relaxed">{villa.fullDescription}</p>
 
@@ -177,13 +189,32 @@ export const VillaDetailModal: React.FC<Props> = ({ villa, isOpen, onClose, isFa
             </div>
           </div>
 
+          {/* House rules */}
+          {(villa.houseRules?.length || villa.checkInTime) && (
+            <div>
+              <h4 className="font-['EB_Garamond',serif] text-lg font-bold mb-3">Good to know</h4>
+              <div className="grid grid-cols-2 gap-2 mb-3">
+                {villa.checkInTime && <div className="bg-white rounded-xl p-3 border border-slate-100 text-sm"><div className="text-[10px] font-bold uppercase text-slate-400">Check-in</div>{villa.checkInTime}</div>}
+                {villa.checkOutTime && <div className="bg-white rounded-xl p-3 border border-slate-100 text-sm"><div className="text-[10px] font-bold uppercase text-slate-400">Check-out</div>{villa.checkOutTime}</div>}
+              </div>
+              <ul className="space-y-1.5">
+                {villa.houseRules?.map((r, i) => (
+                  <li key={i} className="flex items-start gap-2 text-sm"><ShieldCheck className="w-4 h-4 text-[#2EB5B2] shrink-0 mt-0.5" />{r}</li>
+                ))}
+              </ul>
+            </div>
+          )}
+
           {/* Host */}
           <div className="flex items-center gap-3 bg-white rounded-2xl p-4 border border-slate-100">
-            <img src={villa.host.avatarUrl} alt={villa.host.name} referrerPolicy="no-referrer" className="w-12 h-12 rounded-full object-cover" />
-            <div>
-              <div className="font-bold text-sm">{villa.host.name}</div>
-              <div className="text-xs text-slate-500">{villa.host.superhost && <span className="text-[#FFB800] font-bold">Superhost</span>} &middot; {villa.host.responseRate}</div>
+            <img src={villa.host.avatarUrl} alt={villa.host.name} referrerPolicy="no-referrer" className="w-12 h-12 rounded-full object-contain bg-[#FFF9F5] p-1" />
+            <div className="flex-1">
+              <div className="font-bold text-sm">Hosted by {villa.host.name}</div>
+              <div className="text-xs text-slate-500">{villa.host.responseRate}</div>
             </div>
+            {villa.airbnbUrl && villa.reviewsCount > 0 && (
+              <a href={villa.airbnbUrl} target="_blank" rel="noopener noreferrer" className="text-xs font-bold text-[#FF7E5F] hover:underline shrink-0">Read reviews on Airbnb</a>
+            )}
           </div>
 
           {/* Booking Section */}

@@ -2,6 +2,7 @@ import React from 'react';
 import { X, CheckCircle, Calendar, Users, MapPin, ShieldCheck, MessageCircle } from 'lucide-react';
 import { useModal } from '../hooks/useModal';
 import type { Booking } from '../types';
+import { HOST_WHATSAPP, PENDING_HOLD_HOURS, guestBookingMessage, waLink } from '../lib/whatsapp';
 
 interface Props {
   booking: Booking | null;
@@ -14,34 +15,11 @@ export const BookingConfirmationModal: React.FC<Props> = ({ booking, isOpen, onC
   if (!isOpen || !booking) return null;
 
   const villaTitle = typeof booking.villa === 'object' ? booking.villa.title : '';
-  const checkInDate = new Date(booking.checkIn).toLocaleDateString('en-MY', { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' });
-  const checkOutDate = new Date(booking.checkOut).toLocaleDateString('en-MY', { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' });
+  const checkInDate = new Date(booking.checkIn).toLocaleDateString('en-MY', { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' });
+  const checkOutDate = new Date(booking.checkOut).toLocaleDateString('en-MY', { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' });
 
-  const whatsappMessage = encodeURIComponent(
-`Hello Manager Jeff,
+  const whatsappUrl = waLink(HOST_WHATSAPP, guestBookingMessage(booking));
 
-I have just made a booking on PD Holiday Villas and would like to complete the payment.
-
-📋 *BOOKING SUMMARY*
-━━━━━━━━━━━━━━━━━━
-🏷️ Booking Ref: ${booking.bookingRef}
-🏡 Villa: ${villaTitle}
-📅 Check-in: ${checkInDate}
-📅 Check-out: ${checkOutDate}
-🌙 Nights: ${booking.nights}
-👥 Guests: ${booking.guests}
-💰 Total: RM ${booking.totalPrice.toLocaleString()}
-🛡️ Security Deposit: RM ${booking.securityDeposit}
-━━━━━━━━━━━━━━━━━━
-
-👤 Name: ${booking.guestName}
-📧 Email: ${booking.guestEmail}
-📱 Phone: ${booking.guestPhone}${booking.specialRequests ? `\n📝 Special Requests: ${booking.specialRequests}` : ''}
-
-Please let me know how to proceed with the payment. Thank you!`
-  );
-
-  const whatsappUrl = `https://wa.me/60123552585?text=${whatsappMessage}`;
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
@@ -53,8 +31,8 @@ Please let me know how to proceed with the payment. Thank you!`
           <div className="w-16 h-16 rounded-full bg-emerald-100 flex items-center justify-center mx-auto">
             <CheckCircle className="w-8 h-8 text-emerald-600" />
           </div>
-          <h2 className="font-['EB_Garamond',serif] text-2xl font-bold text-[#1A2A2B]">Booking Submitted!</h2>
-          <p className="text-sm text-slate-600">Your reservation details have been saved. Complete your booking by contacting Manager Jeff via WhatsApp to arrange payment.</p>
+          <h2 className="font-['EB_Garamond',serif] text-2xl font-bold text-[#1A2A2B]">Your dates are on hold</h2>
+          <p className="text-sm text-slate-600">We’ve held these dates for you for {PENDING_HOLD_HOURS} hours. Send your booking summary on WhatsApp and we’ll reply with payment details to confirm it.</p>
 
           <div className="bg-white rounded-2xl p-4 border border-orange-100/50 text-left space-y-3">
             <div className="flex items-center justify-between">
@@ -63,7 +41,7 @@ Please let me know how to proceed with the payment. Thank you!`
             </div>
             <div className="flex items-center gap-2 text-sm"><MapPin className="w-4 h-4 text-[#FF7E5F] shrink-0" />{villaTitle}</div>
             <div className="flex items-center gap-2 text-sm"><Calendar className="w-4 h-4 text-[#2EB5B2] shrink-0" />{checkInDate} — {checkOutDate} ({booking.nights} nights)</div>
-            <div className="flex items-center gap-2 text-sm"><Users className="w-4 h-4 text-[#FFB800] shrink-0" />{booking.guests} guests</div>
+            <div className="flex items-center gap-2 text-sm"><Users className="w-4 h-4 text-[#FFB800] shrink-0" />{booking.guests} {booking.guests === 1 ? 'guest' : 'guests'}</div>
             <div className="flex items-center justify-between pt-2 border-t border-slate-100">
               <span className="font-bold">Total</span>
               <span className="font-bold text-lg">RM{booking.totalPrice.toLocaleString()}</span>
@@ -78,11 +56,11 @@ Please let me know how to proceed with the payment. Thank you!`
             className="w-full py-3.5 rounded-2xl bg-[#25D366] hover:bg-[#1EBE5D] text-white font-bold text-base transition-all shadow-md flex items-center justify-center gap-2"
           >
             <MessageCircle className="w-5 h-5" />
-            Complete Booking via WhatsApp
+            Send booking on WhatsApp
           </a>
 
           <div className="bg-emerald-50 rounded-xl p-3 text-xs text-emerald-800 border border-emerald-200">
-            Manager Jeff will confirm your booking and guide you through payment via bank transfer / FPX. Save your booking reference for tracking.
+            WhatsApp didn’t open? Tap the green button. We usually reply within 15 minutes. Keep your booking reference to look up your booking later.
           </div>
 
           <button onClick={onClose} className="w-full py-3 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold transition-all text-sm">
