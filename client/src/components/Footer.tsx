@@ -13,7 +13,7 @@ export const Footer: React.FC<Props> = ({ onNavigateTab, onOpenContact, onOpenFa
   const { t } = useLanguage();
 
   return (
-    <footer className="bg-gradient-to-br from-[#1A2A2B] via-[#1a2a2b] to-[#0f1818] text-white mt-8">
+    <footer className="bg-gradient-to-br from-[#1A2A2B] via-[#1a2a2b] to-[#0f1818] text-white mt-8 pb-24 sm:pb-0">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14">
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-6 sm:gap-8">
           <div className="col-span-2 sm:col-span-1 space-y-3">
@@ -70,7 +70,10 @@ export const Footer: React.FC<Props> = ({ onNavigateTab, onOpenContact, onOpenFa
         </div>
 
         <div className="mt-8 pt-6 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-white/40">
-          <span>PD Holiday Villas Sdn. Bhd. &copy; {new Date().getFullYear()}</span>
+          <div className="flex flex-col items-center sm:items-start gap-1">
+            <span>PD Holiday Villas Sdn. Bhd. &copy; {new Date().getFullYear()}</span>
+            <span>Crafted by <a href="https://www.artenginemy.com" target="_blank" rel="noopener" className="text-white/60 hover:text-white underline-offset-2 hover:underline transition-colors">Art Engine My Solutions</a> &copy; 2026</span>
+          </div>
           <div className="flex items-center gap-4">
             <button onClick={() => onNavigateTab('privacy')} className="hover:text-white/70 transition-colors">Privacy</button>
             <button onClick={() => onNavigateTab('terms')} className="hover:text-white/70 transition-colors">Terms</button>

@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useMemo } from 'react';
+import React, { useState, useEffect, useMemo, useRef } from 'react';
 import { X, Heart, Star, MapPin, Users, BedDouble, Bath, ShieldCheck, CheckCircle, Sparkles, AlertCircle, ChevronLeft, ChevronRight } from 'lucide-react';
 import { useModal } from '../hooks/useModal';
 import { VillaAvailabilityCalendar } from './VillaAvailabilityCalendar';
@@ -8,7 +8,7 @@ import { ratingText } from '../lib/rating';
 import { trackBookingStarted } from '../lib/analytics';
 import type { Villa, Booking } from '../types';
 import { useLanguage } from '../context/LanguageContext';
-import { photoProps } from '../lib/images';
+import { photoProps, thumbPhoto } from '../lib/images';
 
 interface Props {
   villa: Villa | null;
@@ -22,6 +22,17 @@ interface Props {
 export const VillaDetailModal: React.FC<Props> = ({ villa, isOpen, onClose, isFavorite, onToggleFavorite, onBookingConfirmed }) => {
   const { t } = useLanguage();
   const [galleryIndex, setGalleryIndex] = useState(0);
+  const thumbsRef = useRef<HTMLDivElement>(null);
+  const touchX = useRef<number | null>(null);
+  const photoCount = villa?.images.length ?? 0;
+  const stepPhoto = (d: number) => setGalleryIndex(i => (i + d + photoCount) % photoCount);
+
+  // Keep the selected thumbnail centred in the strip.
+  useEffect(() => {
+    const strip = thumbsRef.current;
+    const el = strip?.children[galleryIndex] as HTMLElement | undefined;
+    if (strip && el) strip.scrollTo({ left: el.offsetLeft - strip.clientWidth / 2 + el.clientWidth / 2, behavior: 'smooth' });
+  }, [galleryIndex]);
   useModal(isOpen, onClose);
 
   const [checkIn, setCheckIn] = useState('');
@@ -149,15 +160,42 @@ export const VillaDetailModal: React.FC<Props> = ({ villa, isOpen, onClose, isFa
         {/* Content — single scrollable view */}
         <div className="flex-1 overflow-y-auto p-4 sm:p-6 space-y-6">
           {/* Gallery */}
-          <div className="relative aspect-[16/9] rounded-2xl overflow-hidden bg-slate-100">
+          <div>
+          <div
+            className="relative aspect-[16/9] rounded-2xl overflow-hidden bg-slate-100 touch-pan-y"
+            onTouchStart={e => { touchX.current = e.touches[0].clientX; }}
+            onTouchEnd={e => {
+              if (touchX.current === null || photoCount < 2) return;
+              const dx = e.changedTouches[0].clientX - touchX.current; touchX.current = null;
+              if (Math.abs(dx) > 40) stepPhoto(dx < 0 ? 1 : -1);
+            }}
+          >
             <img {...photoProps(villa.images[galleryIndex]?.url, '(min-width: 1024px) 900px, 100vw')} alt={villa.images[galleryIndex]?.alt || villa.title} referrerPolicy="no-referrer" className="w-full h-full object-cover" />
             {villa.images.length > 1 && (
               <>
-                <button type="button" aria-label="Previous photo" onClick={() => setGalleryIndex((i) => (i - 1 + villa.images.length) % villa.images.length)} className="absolute left-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-white/90 hover:bg-white shadow-md flex items-center justify-center"><ChevronLeft className="w-5 h-5" /></button>
-                <button type="button" aria-label="Next photo" onClick={() => setGalleryIndex((i) => (i + 1) % villa.images.length)} className="absolute right-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-white/90 hover:bg-white shadow-md flex items-center justify-center"><ChevronRight className="w-5 h-5" /></button>
+                <button type="button" aria-label="Previous photo" onClick={() => stepPhoto(-1)} className="absolute left-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-white/90 hover:bg-white shadow-md flex items-center justify-center"><ChevronLeft className="w-5 h-5" /></button>
+                <button type="button" aria-label="Next photo" onClick={() => stepPhoto(1)} className="absolute right-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-white/90 hover:bg-white shadow-md flex items-center justify-center"><ChevronRight className="w-5 h-5" /></button>
                 <div className="absolute bottom-3 right-3 px-2.5 py-1 rounded-full bg-black/60 text-white text-xs font-bold">{galleryIndex + 1} / {villa.images.length}</div>
               </>
             )}
+          </div>
+          {villa.images.length > 1 && (
+            <div ref={thumbsRef} className="relative mt-2 flex gap-2 overflow-x-auto snap-x scroll-smooth pb-1 [scrollbar-width:thin]" role="tablist" aria-label="Villa photos">
+              {villa.images.map((img, i) => (
+                <button
+                  key={img.url + i}
+                  type="button"
+                  role="tab"
+                  aria-selected={i === galleryIndex}
+                  aria-label={`Photo ${i + 1} of ${villa.images.length}`}
+                  onClick={() => setGalleryIndex(i)}
+                  className={`relative shrink-0 snap-center w-20 h-14 sm:w-24 sm:h-16 rounded-lg overflow-hidden transition-all ${i === galleryIndex ? 'ring-2 ring-[#1A2A2B] ring-offset-2 opacity-100' : 'opacity-60 hover:opacity-100'}`}
+                >
+                  <img src={thumbPhoto(img.url)} alt="" loading="lazy" decoding="async" referrerPolicy="no-referrer" className="w-full h-full object-cover" />
+                </button>
+              ))}
+            </div>
+          )}
           </div>
 
           {/* Info */}
