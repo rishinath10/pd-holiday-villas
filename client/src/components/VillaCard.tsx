@@ -32,7 +32,7 @@ export const VillaCard: React.FC<VillaCardProps> = ({ villa, isFavorite, onToggl
         </div>
         <div className="flex items-center gap-2 mt-4 mb-3">
           <span className="px-3 py-1 rounded-full bg-[#ffdad2]/70 text-[#a53b22] text-[10px] sm:text-[11px] font-bold uppercase tracking-wider">
-            Sleeps {villa.sleepsCount}
+            Accommodates {villa.sleepsCount}
           </span>
           {villa.googleLink && (
             <a href={villa.googleLink} target="_blank" rel="noopener noreferrer" onClick={(e) => e.stopPropagation()} className="ml-auto p-1.5 rounded-full text-slate-400 hover:text-[#006a68] hover:bg-[#def1f4] transition-colors flex items-center gap-1 text-[10px] font-bold" title="View on Google">

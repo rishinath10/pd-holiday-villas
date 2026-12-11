@@ -84,9 +84,9 @@ export const HeroSection: React.FC<Props> = ({ villas, onExploreVillas, onOpenCo
           {/* Right: Villa Spotlight */}
           <div className="lg:col-span-5">
             <div className="relative rounded-2xl sm:rounded-3xl overflow-hidden bg-white/10 backdrop-blur-xl border border-white/20 p-3.5 sm:p-5 shadow-2xl space-y-3">
-              <div className="flex items-center justify-between">
-                <span className="px-3 py-1 rounded-full bg-[#ffdad2]/80 text-[#a53b22] text-[10.5px] font-bold uppercase tracking-wider">Sleeps {currentVilla.sleepsCount}</span>
-                <div className="flex items-center gap-1 bg-black/30 backdrop-blur-sm px-2 py-0.5 rounded-full border border-white/10 text-xs font-bold text-[#FFB800]">
+              <div className="flex items-center justify-between gap-2">
+                <span className="px-2.5 sm:px-3 py-1 rounded-full bg-[#ffdad2]/80 text-[#a53b22] text-[10px] sm:text-[10.5px] font-bold uppercase tracking-wide sm:tracking-wider whitespace-nowrap">Accommodates {currentVilla.sleepsCount}</span>
+                <div className="flex items-center gap-1 bg-black/30 backdrop-blur-sm px-2 py-0.5 rounded-full border border-white/10 text-xs font-bold text-[#FFB800] whitespace-nowrap">
                   <Star className="w-3.5 h-3.5 fill-[#FFB800]" /><span className="text-white">{ratingText(currentVilla).score}</span><span className="text-white/60 text-[10px]">{ratingText(currentVilla).detail}</span>
                 </div>
               </div>

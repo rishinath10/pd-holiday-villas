@@ -144,7 +144,7 @@ function bodyHtml(villas: IVilla[]): string {
 <h2>${esc(v.title)}</h2>
 <p>${esc(v.tagline)}</p>
 <ul>
-<li>Sleeps up to ${v.sleepsCount} guests · ${v.bedrooms} bedrooms · ${v.bathrooms} bathrooms${v.bedsSummary ? ` · ${esc(v.bedsSummary)}` : ''}</li>
+<li>Accommodates up to ${v.sleepsCount} guests · ${v.bedrooms} bedrooms · ${v.bathrooms} bathrooms${v.bedsSummary ? ` · ${esc(v.bedsSummary)}` : ''}</li>
 <li>From ${rm(v.pricePerNight)} per night${peakNote(v)}${v.securityDeposit ? ` · refundable security deposit ${rm(v.securityDeposit)}` : ''}</li>
 <li>Rating: ${esc(ratingLine(v))}</li>
 <li>Location: ${esc(v.location)} · ${esc(v.distanceToBeach)}</li>
@@ -208,7 +208,7 @@ export async function renderLlmsTxt(): Promise<string> {
     lines.push(`### ${v.title}`, '');
     lines.push(`- [${v.title} on the website](${SITE_URL}/#${v.slug})${v.airbnbUrl ? ` · [Airbnb listing and reviews](${v.airbnbUrl})` : ''}`, '');
     lines.push(`${v.tagline}`, '');
-    lines.push(`- Sleeps up to ${v.sleepsCount} guests; ${v.bedrooms} bedrooms; ${v.bathrooms} bathrooms${v.bedsSummary ? `; ${v.bedsSummary}` : ''}`);
+    lines.push(`- Accommodates up to ${v.sleepsCount} guests; ${v.bedrooms} bedrooms; ${v.bathrooms} bathrooms${v.bedsSummary ? `; ${v.bedsSummary}` : ''}`);
     lines.push(`- From ${rm(v.pricePerNight)} per night${peakNote(v)}${v.securityDeposit ? `; refundable security deposit ${rm(v.securityDeposit)}` : ''}`);
     lines.push(`- Rating: ${ratingLine(v)}`);
     lines.push(`- Location: ${v.location}; ${v.distanceToBeach}`);
