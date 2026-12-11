@@ -8,6 +8,9 @@ export interface IVillaImage {
 export interface IIcalSource {
   source: 'airbnb' | 'booking.com' | 'agoda' | 'other';
   url: string;
+  lastSyncedAt?: Date;
+  lastError?: string;
+  lastEventCount?: number;
 }
 
 export interface IVilla extends Document {
@@ -99,6 +102,9 @@ const villaSchema = new Schema<IVilla>(
       {
         source: { type: String, enum: ['airbnb', 'booking.com', 'agoda', 'other'] },
         url: String,
+        lastSyncedAt: Date,
+        lastError: String,
+        lastEventCount: Number,
       },
     ],
     icalExportToken: { type: String, required: true },

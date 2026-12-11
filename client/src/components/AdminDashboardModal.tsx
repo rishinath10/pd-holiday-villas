@@ -1,8 +1,8 @@
 import React, { useState, useEffect, useMemo, useRef } from 'react';
 import { waLink, hostPaymentMessage, hostConfirmedMessage, holdHoursLeft } from '../lib/whatsapp';
 import { X, CheckCircle, RefreshCw, Plus, Star, MapPin, Users, Calendar, Phone, Search, LogOut, AlertCircle, Trash2, Edit3, Save, Link, ChevronLeft, ChevronRight, ArrowLeft, Upload, GripVertical, Image, MessageCircle } from 'lucide-react';
-import { adminLogin, adminLogout, adminGetMe, adminFetchBookings, adminUpdateBookingStatus, adminCreateBooking, adminUpdateVilla, adminSyncIcal, adminDeleteBooking, adminFetchDatePrices, adminSetDatePrices, adminDeleteDatePrices, adminAddIcalSource, adminDeleteIcalSource, adminUploadVillaImages, adminDeleteVillaImage, adminReorderVillaImages } from '../api';
-import type { Villa, Booking, AdminUser, DatePrice } from '../types';
+import { adminLogin, adminLogout, adminGetMe, adminFetchBookings, adminUpdateBookingStatus, adminCreateBooking, adminUpdateVilla, adminSyncIcal, adminFetchChannels, adminDeleteBooking, adminFetchDatePrices, adminSetDatePrices, adminDeleteDatePrices, adminAddIcalSource, adminDeleteIcalSource, adminUploadVillaImages, adminDeleteVillaImage, adminReorderVillaImages } from '../api';
+import type { Villa, Booking, AdminUser, DatePrice, ChannelVilla } from '../types';
 
 interface Props {
   isOpen: boolean;
@@ -46,6 +46,9 @@ function AdminDashboardModal({ isOpen, onClose, villas, onVillasChanged }: Props
   const [newIcalVilla, setNewIcalVilla] = useState('');
   const [newIcalSource, setNewIcalSource] = useState<'airbnb' | 'booking.com' | 'agoda' | 'other'>('airbnb');
   const [newIcalUrl, setNewIcalUrl] = useState('');
+  const [channels, setChannels] = useState<ChannelVilla[]>([]);
+  const [addingIcal, setAddingIcal] = useState(false);
+  const loadChannels = () => adminFetchChannels().then(setChannels).catch(() => {});
 
   const [pricingVillaId, setPricingVillaId] = useState('');
   const [pricingMonth, setPricingMonth] = useState(() => {
@@ -75,6 +78,10 @@ function AdminDashboardModal({ isOpen, onClose, villas, onVillasChanged }: Props
   useEffect(() => {
     if (admin) adminFetchBookings().then(setBookings).catch(() => {});
   }, [admin]);
+
+  useEffect(() => {
+    if (admin && activeTab === 'channels') loadChannels();
+  }, [admin, activeTab]);
 
   useEffect(() => {
     if (pricingVillaId && admin) adminFetchDatePrices(pricingVillaId).then(setDatePrices).catch(() => setDatePrices([]));
@@ -123,7 +130,12 @@ function AdminDashboardModal({ isOpen, onClose, villas, onVillasChanged }: Props
 
   const handleSync = async () => {
     setIsSyncing(true);
-    try { await adminSyncIcal(); notify('iCal sync completed!'); }
+    try {
+      const r = (await adminSyncIcal()) as { results?: { errors: string[] }[] };
+      const failed = (r.results ?? []).flatMap(x => x.errors).length;
+      notify(failed ? `Sync finished with ${failed} failed link(s): see below.` : 'Calendars synced.');
+      loadChannels();
+    }
     catch { notify('Sync failed.'); }
     finally { setIsSyncing(false); }
   };
@@ -158,18 +170,21 @@ function AdminDashboardModal({ isOpen, onClose, villas, onVillasChanged }: Props
 
   const handleAddIcalSource = async () => {
     if (!newIcalVilla || !newIcalUrl) return;
+    setAddingIcal(true);
     try {
-      const u = await adminAddIcalSource(newIcalVilla, newIcalSource, newIcalUrl);
-      onVillasChanged(villas.map(v => v._id === newIcalVilla ? { ...v, icalImportUrls: u.icalImportUrls } : v));
-      setNewIcalUrl(''); notify('iCal source added!');
-    } catch { notify('Failed to add iCal source.'); }
+      const { result } = await adminAddIcalSource(newIcalVilla, newIcalSource, newIcalUrl);
+      setNewIcalUrl('');
+      notify(result.errors.length ? `Link saved, but it could not be read: ${result.errors[0]}` : `Connected: ${result.imported} upcoming booking(s) imported.`);
+      loadChannels();
+    } catch (e: any) { notify(e?.message || 'Failed to add the link.'); }
+    finally { setAddingIcal(false); }
   };
 
   const handleDeleteIcalSource = async (villaId: string, idx: number) => {
     try {
-      const u = await adminDeleteIcalSource(villaId, idx);
-      onVillasChanged(villas.map(v => v._id === villaId ? { ...v, icalImportUrls: u.icalImportUrls } : v));
-      notify('iCal source removed.');
+      await adminDeleteIcalSource(villaId, idx);
+      notify('Link removed and its dates released.');
+      loadChannels();
     } catch { notify('Failed to remove iCal source.'); }
   };
 
@@ -563,27 +578,41 @@ function AdminDashboardModal({ isOpen, onClose, villas, onVillasChanged }: Props
           {activeTab === 'channels' && (
             <div className="space-y-5">
               <div className="bg-gradient-to-r from-[#1A2A2B] to-[#0f1818] rounded-2xl p-6 text-white space-y-3">
-                <h3 className="font-['League_Spartan',sans-serif] text-xl font-bold">Channel Manager & iCal Sync</h3>
-                <p className="text-sm text-white/70">Manage iCal feed URLs for each villa to sync availability with external platforms.</p>
-                <button onClick={handleSync} disabled={isSyncing} className="px-5 py-2.5 rounded-full bg-[#2EB5B2] hover:bg-[#006a68] text-white font-bold text-sm flex items-center gap-2 disabled:opacity-50 transition-colors"><RefreshCw className={`w-4 h-4 ${isSyncing ? 'animate-spin' : ''}`} />{isSyncing ? 'Syncing...' : 'Force Re-Sync All'}</button>
+                <h3 className="font-['League_Spartan',sans-serif] text-xl font-bold">Calendar Sync: Airbnb, Booking.com, Agoda</h3>
+                <p className="text-sm text-white/70">Two links per villa and platform. <strong className="text-white">1.</strong> Paste the platform&rsquo;s export link below, so their bookings block dates on this website. <strong className="text-white">2.</strong> Paste this website&rsquo;s link into the platform&rsquo;s &ldquo;import calendar&rdquo; setting, so website bookings block dates there. The website checks the platforms every 15 minutes; platforms check this website on their own schedule (usually every 30 min to a few hours).</p>
+                <button onClick={handleSync} disabled={isSyncing} className="px-5 py-2.5 rounded-full bg-[#2EB5B2] hover:bg-[#006a68] text-white font-bold text-sm flex items-center gap-2 disabled:opacity-50 transition-colors"><RefreshCw className={`w-4 h-4 ${isSyncing ? 'animate-spin' : ''}`} />{isSyncing ? 'Syncing...' : 'Sync now'}</button>
               </div>
               <div className="bg-white rounded-2xl p-4 sm:p-5 border border-slate-100 shadow-sm space-y-4">
-                <h4 className="font-bold text-sm">Add iCal Feed URL</h4>
+                <h4 className="font-bold text-sm">Add a platform&rsquo;s calendar link</h4>
                 <div className="flex flex-wrap gap-3 items-end">
-                  <div><label className="block text-[10px] font-bold uppercase text-slate-400 mb-1">Villa</label><select value={newIcalVilla} onChange={e => setNewIcalVilla(e.target.value)} className="px-3 py-2.5 rounded-xl border border-slate-200 text-sm bg-white"><option value="">Select Villa</option>{villas.map(v => <option key={v._id} value={v._id}>{v.title}</option>)}</select></div>
-                  <div><label className="block text-[10px] font-bold uppercase text-slate-400 mb-1">Platform</label><select value={newIcalSource} onChange={e => setNewIcalSource(e.target.value as any)} className="px-3 py-2.5 rounded-xl border border-slate-200 text-sm bg-white"><option value="airbnb">Airbnb</option><option value="booking.com">Booking.com</option><option value="agoda">Agoda</option><option value="other">Other</option></select></div>
-                  <div className="flex-1 min-w-[200px]"><label className="block text-[10px] font-bold uppercase text-slate-400 mb-1">iCal URL</label><input type="url" value={newIcalUrl} onChange={e => setNewIcalUrl(e.target.value)} placeholder="https://www.airbnb.com/calendar/ical/..." className="w-full px-3 py-2.5 rounded-xl border border-slate-200 text-sm" /></div>
-                  <button onClick={handleAddIcalSource} disabled={!newIcalVilla || !newIcalUrl} className="px-5 py-2.5 rounded-xl bg-[#2EB5B2] hover:bg-[#006a68] text-white font-bold text-sm disabled:opacity-50 flex items-center gap-1.5 transition-colors"><Plus className="w-4 h-4" />Add</button>
+                  <div><label className="block text-[10px] font-bold uppercase text-slate-500 mb-1">Villa</label><select value={newIcalVilla} onChange={e => setNewIcalVilla(e.target.value)} className="px-3 py-2.5 rounded-xl border border-slate-200 text-sm bg-white"><option value="">Select Villa</option>{villas.map(v => <option key={v._id} value={v._id}>{v.title}</option>)}</select></div>
+                  <div><label className="block text-[10px] font-bold uppercase text-slate-500 mb-1">Platform</label><select value={newIcalSource} onChange={e => setNewIcalSource(e.target.value as any)} className="px-3 py-2.5 rounded-xl border border-slate-200 text-sm bg-white"><option value="airbnb">Airbnb</option><option value="booking.com">Booking.com</option><option value="agoda">Agoda</option><option value="other">Other</option></select></div>
+                  <div className="flex-1 min-w-[200px]"><label className="block text-[10px] font-bold uppercase text-slate-500 mb-1">Platform&rsquo;s export (.ics) link</label><input type="url" value={newIcalUrl} onChange={e => setNewIcalUrl(e.target.value)} placeholder="https://www.airbnb.com/calendar/ical/..." className="w-full px-3 py-2.5 rounded-xl border border-slate-200 text-sm" /></div>
+                  <button onClick={handleAddIcalSource} disabled={!newIcalVilla || !newIcalUrl || addingIcal} className="px-5 py-2.5 rounded-xl bg-[#2EB5B2] hover:bg-[#006a68] text-white font-bold text-sm disabled:opacity-50 flex items-center gap-1.5 transition-colors"><Plus className="w-4 h-4" />{addingIcal ? 'Checking...' : 'Add'}</button>
                 </div>
               </div>
-              {villas.map(v => (
+              {channels.map(v => (
                 <div key={v._id} className="bg-white rounded-2xl p-4 sm:p-5 border border-slate-100 shadow-sm space-y-3">
-                  <div className="flex items-center gap-3"><img src={v.images[0]?.url} alt={`${v.title} thumbnail`} referrerPolicy="no-referrer" loading="lazy" decoding="async" className="w-10 h-10 rounded-lg object-cover shrink-0" /><h4 className="font-bold text-sm">{v.title}</h4></div>
-                  {v.icalImportUrls && v.icalImportUrls.length > 0 ? (
-                    <div className="space-y-2">{v.icalImportUrls.map((ic, idx) => (
-                      <div key={idx} className="flex items-center gap-2 p-2.5 rounded-xl bg-slate-50 border border-slate-100"><Link className="w-3.5 h-3.5 text-slate-400 shrink-0" /><span className="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[9px] font-bold uppercase shrink-0">{ic.source}</span><span className="text-xs text-slate-500 truncate flex-1">{ic.url}</span><button onClick={() => handleDeleteIcalSource(v._id, idx)} className="p-1.5 rounded-full hover:bg-red-100 text-red-400 hover:text-red-600 shrink-0 transition-colors"><Trash2 className="w-3.5 h-3.5" /></button></div>
+                  <div className="flex items-center gap-3">{v.image && <img src={v.image} alt="" loading="lazy" decoding="async" className="w-10 h-10 rounded-lg object-cover shrink-0" />}<h4 className="font-bold text-sm">{v.title}</h4></div>
+                  <div className="rounded-xl bg-[#eafdff] border border-[#2EB5B2]/30 p-3 space-y-1.5">
+                    <div className="text-[10px] font-bold uppercase text-[#006a68]">This website&rsquo;s link: paste into Airbnb, Booking.com and Agoda (import calendar)</div>
+                    <div className="flex items-center gap-2">
+                      <input readOnly value={v.exportUrl} onFocus={e => e.currentTarget.select()} className="flex-1 min-w-0 px-2.5 py-1.5 rounded-lg border border-slate-200 bg-white text-xs text-slate-600" />
+                      <button onClick={() => navigator.clipboard.writeText(v.exportUrl).then(() => notify('Link copied.'), () => notify('Copy failed: select the link and copy it.'))} className="px-3 py-1.5 rounded-lg bg-[#006a68] hover:bg-[#1A2A2B] text-white text-xs font-bold shrink-0">Copy</button>
+                    </div>
+                    <p className="text-[11px] text-slate-500">Keep it private: anyone with this link can see which dates are booked.</p>
+                  </div>
+                  <div className="text-[10px] font-bold uppercase text-slate-500">Platforms&rsquo; links imported here</div>
+                  {v.feeds.length > 0 ? (
+                    <div className="space-y-2">{v.feeds.map((f, idx) => (
+                      <div key={idx} className="p-2.5 rounded-xl bg-slate-50 border border-slate-100 space-y-1">
+                        <div className="flex items-center gap-2"><Link className="w-3.5 h-3.5 text-slate-400 shrink-0" /><span className="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[9px] font-bold uppercase shrink-0">{f.source}</span><span className="text-xs text-slate-500 truncate flex-1">{f.url}</span><button onClick={() => { if (confirm(`Remove this ${f.source} link? Its dates will be released on the website.`)) handleDeleteIcalSource(v._id, idx); }} aria-label={`Remove ${f.source} link`} className="p-1.5 rounded-full hover:bg-red-100 text-red-400 hover:text-red-600 shrink-0 transition-colors"><Trash2 className="w-3.5 h-3.5" /></button></div>
+                        <div className={`text-[11px] ${f.lastError ? 'text-red-600' : 'text-slate-500'}`}>
+                          {!f.lastSyncedAt ? 'Not synced yet' : f.lastError ? `Last sync failed: ${f.lastError}` : `Synced ${new Date(f.lastSyncedAt).toLocaleString('en-MY', { dateStyle: 'medium', timeStyle: 'short' })} · ${f.upcomingBlocks} upcoming booked/blocked period(s)`}
+                        </div>
+                      </div>
                     ))}</div>
-                  ) : <p className="text-xs text-slate-400">No iCal feeds configured.</p>}
+                  ) : <p className="text-xs text-slate-500">No platform links yet: Airbnb, Booking.com and Agoda bookings will not block dates on the website.</p>}
                 </div>
               ))}
             </div>

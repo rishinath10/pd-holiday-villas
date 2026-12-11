@@ -15,7 +15,8 @@ import mongoose from 'mongoose';
 import { requireAuth, AuthRequest } from '../middleware/auth.js';
 import { generateBookingRef } from '../utils/bookingRef.js';
 import { checkOverlap } from '../utils/overlapCheck.js';
-import { syncAllIcalFeeds } from '../utils/icalSync.js';
+import { syncAllIcalFeeds, syncVillaFeeds, feedKeyOf } from '../utils/icalSync.js';
+import { SITE_URL } from '../utils/seo.js';
 import { quoteStay } from '../utils/pricing.js';
 import { asDate, startOfUTCDay } from '../utils/validate.js';
 
@@ -262,9 +263,21 @@ router.patch('/villas/:id', requireAuth, async (req: AuthRequest, res: Response)
 
 router.post('/villas/:id/ical-sources', requireAuth, async (req: AuthRequest, res: Response) => {
   try {
-    const { source, url } = req.body;
-    if (!source || !url) {
-      res.status(400).json({ error: 'Source and URL are required' });
+    const source = String(req.body?.source ?? '');
+    const url = String(req.body?.url ?? '').trim();
+    if (!['airbnb', 'booking.com', 'agoda', 'other'].includes(source) || !url) {
+      res.status(400).json({ error: 'Platform and iCal link are required' });
+      return;
+    }
+    let parsed: URL;
+    try {
+      parsed = new URL(url.replace(/^webcal:\/\//i, 'https://'));
+    } catch {
+      res.status(400).json({ error: 'That is not a valid link' });
+      return;
+    }
+    if (parsed.protocol !== 'https:') {
+      res.status(400).json({ error: 'The iCal link must start with https://' });
       return;
     }
 
@@ -273,11 +286,17 @@ router.post('/villas/:id/ical-sources', requireAuth, async (req: AuthRequest, re
       res.status(404).json({ error: 'Villa not found' });
       return;
     }
+    if (villa.icalImportUrls.some((f) => f.url.trim() === parsed.toString())) {
+      res.status(409).json({ error: 'This link is already connected to this villa' });
+      return;
+    }
 
-    villa.icalImportUrls.push({ source, url });
+    villa.icalImportUrls.push({ source: source as 'airbnb', url: parsed.toString() });
     await villa.save();
 
-    res.json(villa);
+    // Import straight away so the host sees whether the link works.
+    const result = await syncVillaFeeds(villa);
+    res.json({ villa, result });
   } catch {
     res.status(500).json({ error: 'Failed to add iCal source' });
   }
@@ -360,11 +379,48 @@ router.delete('/villas/:id/ical-sources/:sourceIndex', requireAuth, async (req: 
       return;
     }
 
-    villa.icalImportUrls.splice(index, 1);
+    const [removed] = villa.icalImportUrls.splice(index, 1);
     await villa.save();
+    // Its dates would otherwise stay blocked forever.
+    if (removed) await IcalBlock.deleteMany({ villa: villa._id, feedKey: feedKeyOf(removed.url) });
     res.json(villa);
   } catch {
     res.status(500).json({ error: 'Failed to delete iCal source' });
+  }
+});
+
+// Calendar links per villa: our export link for the platforms, and the
+// platform feeds we import with their last sync status.
+router.get('/channels', requireAuth, async (req: AuthRequest, res: Response) => {
+  try {
+    const villas = await Villa.find().sort({ createdAt: 1 });
+    const now = new Date();
+    const counts = await IcalBlock.aggregate([
+      { $match: { endDate: { $gt: now } } },
+      { $group: { _id: { villa: '$villa', feedKey: '$feedKey' }, n: { $sum: 1 } } },
+    ]);
+    const countOf = (villaId: unknown, key: string) =>
+      counts.find((c) => String(c._id.villa) === String(villaId) && c._id.feedKey === key)?.n ?? 0;
+    const base = process.env.NODE_ENV === 'production' ? SITE_URL : `${req.protocol}://${req.get('host')}`;
+    res.json(
+      villas.map((v) => ({
+        _id: v._id,
+        title: v.title,
+        slug: v.slug,
+        image: v.images[0]?.url,
+        exportUrl: `${base}/api/villas/${v.slug}/calendar.ics?token=${v.icalExportToken}`,
+        feeds: v.icalImportUrls.map((f) => ({
+          source: f.source,
+          url: f.url,
+          lastSyncedAt: f.lastSyncedAt,
+          lastError: f.lastError,
+          lastEventCount: f.lastEventCount,
+          upcomingBlocks: countOf(v._id, feedKeyOf(f.url)),
+        })),
+      }))
+    );
+  } catch {
+    res.status(500).json({ error: 'Failed to load calendars' });
   }
 });
 

@@ -12,6 +12,7 @@ import publicRoutes from './routes/public.js';
 import adminRoutes from './routes/admin.js';
 import { applyListingContent } from './utils/applyListings.js';
 import { applyPricing } from './utils/applyPricing.js';
+import { startIcalScheduler } from './utils/icalSync.js';
 import { renderShell, renderLlmsTxt, renderSitemap } from './utils/seo.js';
 
 const __filename = fileURLToPath(import.meta.url);
@@ -188,6 +189,8 @@ async function start() {
   } catch (err) {
     console.error('Applying pricing failed:', err);
   }
+
+  startIcalScheduler();
 }
 
 start();

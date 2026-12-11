@@ -1,4 +1,4 @@
-import type { Villa, Booking, AvailabilityResponse, AdminUser, DatePrice } from '../types';
+import type { Villa, Booking, AvailabilityResponse, AdminUser, DatePrice, ChannelVilla } from '../types';
 
 const API_BASE = '/api';
 
@@ -89,8 +89,10 @@ export const adminDeleteDatePrices = (villaId: string, dates: string[]) =>
     body: JSON.stringify({ dates }),
   });
 
+export const adminFetchChannels = () => request<ChannelVilla[]>('/admin/channels');
+
 export const adminAddIcalSource = (villaId: string, source: string, url: string) =>
-  request<Villa>(`/admin/villas/${villaId}/ical-sources`, {
+  request<{ villa: Villa; result: { errors: string[]; imported: number } }>(`/admin/villas/${villaId}/ical-sources`, {
     method: 'POST',
     body: JSON.stringify({ source, url }),
   });

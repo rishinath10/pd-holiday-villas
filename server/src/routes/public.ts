@@ -40,9 +40,12 @@ const lookupLimiter = rateLimit({
   message: { error: 'Too many lookup attempts. Please try again later.' },
 });
 
+// Calendar links carry secret tokens (ours and the platforms'): never public.
+const PRIVATE_VILLA_FIELDS = '-icalImportUrls -icalExportToken';
+
 router.get('/villas', async (_req: Request, res: Response) => {
   try {
-    const villas = await Villa.find().sort({ createdAt: 1 });
+    const villas = await Villa.find().select(PRIVATE_VILLA_FIELDS).sort({ createdAt: 1 });
     res.json(villas);
   } catch (err) {
     res.status(500).json({ error: 'Failed to fetch villas' });
@@ -51,7 +54,7 @@ router.get('/villas', async (_req: Request, res: Response) => {
 
 router.get('/villas/:slug', async (req: Request, res: Response) => {
   try {
-    const villa = await Villa.findOne({ slug: req.params.slug });
+    const villa = await Villa.findOne({ slug: req.params.slug }).select(PRIVATE_VILLA_FIELDS);
     if (!villa) {
       res.status(404).json({ error: 'Villa not found' });
       return;
@@ -274,19 +277,25 @@ router.get('/villas/:slug/calendar.ics', async (req: Request, res: Response) => 
       return;
     }
 
+    // Only bookings made on this site (or entered by the host). Airbnb,
+    // Booking.com and Agoda already sync with each other, so sending their
+    // bookings back would only echo them.
     const bookings = await Booking.find({
       villa: villa._id,
       ...blockingStatusFilter(),
+      source: { $in: ['Direct', 'Manual (Admin)'] },
+      checkOut: { $gt: new Date(Date.now() - 86_400_000) },
     });
 
     const calendar = icalGenerator({ name: `${villa.title} - PD Holiday Villas` });
 
     for (const b of bookings) {
+      // The platforms see this calendar: no guest details in it.
       calendar.createEvent({
         start: b.checkIn,
         end: b.checkOut,
-        summary: `Booked: ${villa.title}`,
-        description: `Booking ${b.bookingRef} - ${b.guestName}`,
+        allDay: true,
+        summary: 'Booked on pdholidayvillas.com',
         id: `${b.bookingRef}@pdholidayvillas.com`,
       });
     }

@@ -94,6 +94,22 @@ export interface IcalSource {
   url: string;
 }
 
+/** Admin view of one villa's calendar links. */
+export interface ChannelVilla {
+  _id: string;
+  title: string;
+  slug: string;
+  image?: string;
+  /** Private link the platforms import to see website bookings. */
+  exportUrl: string;
+  feeds: (IcalSource & {
+    lastSyncedAt?: string;
+    lastError?: string;
+    lastEventCount?: number;
+    upcomingBlocks: number;
+  })[];
+}
+
 /** A real guest review quoted from Airbnb. */
 export interface GuestReview {
   id: string;
