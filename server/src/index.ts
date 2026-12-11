@@ -11,6 +11,7 @@ import { fileURLToPath } from 'url';
 import publicRoutes from './routes/public.js';
 import adminRoutes from './routes/admin.js';
 import { applyListingContent } from './utils/applyListings.js';
+import { renderShell, renderLlmsTxt, renderSitemap } from './utils/seo.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -29,8 +30,8 @@ app.use(helmet({
     directives: {
       defaultSrc: ["'self'"],
       // Tailwind v4 injects styles at runtime; Google Fonts stylesheet.
-      styleSrc: ["'self'", "'unsafe-inline'", 'https://fonts.googleapis.com'],
-      fontSrc: ["'self'", 'https://fonts.gstatic.com', 'data:'],
+      styleSrc: ["'self'", "'unsafe-inline'"],
+      fontSrc: ["'self'", 'data:'],
       scriptSrc: ["'self'"],
       imgSrc: ["'self'", 'data:', 'https:'],
       connectSrc: ["'self'", 'https://api.open-meteo.com'],
@@ -85,8 +86,28 @@ app.use('/api', (_req, res) => {
   res.status(404).json({ error: 'Endpoint not found' });
 });
 
+// Built from live villa data, for search engines and AI assistants.
+app.get('/llms.txt', async (_req, res, next) => {
+  try {
+    res.type('text/plain; charset=utf-8').setHeader('Cache-Control', 'public, max-age=3600');
+    res.send(await renderLlmsTxt());
+  } catch (err) {
+    next(err);
+  }
+});
+
+app.get('/sitemap.xml', async (_req, res, next) => {
+  try {
+    res.type('application/xml').setHeader('Cache-Control', 'public, max-age=3600');
+    res.send(await renderSitemap());
+  } catch (err) {
+    next(err);
+  }
+});
+
 if (isProd) {
   const clientDist = path.join(__dirname, '..', '..', 'client', 'dist');
+  const indexPath = path.join(clientDist, 'index.html');
 
   // Hashed build assets are immutable; index.html must always revalidate.
   app.use(express.static(clientDist, {
@@ -100,9 +121,9 @@ if (isProd) {
     },
   }));
 
-  app.get('*', (_req, res) => {
+  app.get('*', async (_req, res) => {
     res.setHeader('Cache-Control', 'no-cache');
-    res.sendFile(path.join(clientDist, 'index.html'));
+    res.type('html').send(await renderShell(indexPath));
   });
 }
 
@@ -126,6 +147,12 @@ async function start() {
     process.exit(1);
   }
 
+  // Listen first: Hostinger expects listen() within 3 seconds of start-up.
+  // Mongoose queues queries until the connection below is ready.
+  app.listen(PORT, () => {
+    console.log(`Server running on port ${PORT}`);
+  });
+
   try {
     await mongoose.connect(mongoUri);
     console.log('Connected to MongoDB');
@@ -140,10 +167,6 @@ async function start() {
   } catch (err) {
     console.error('Applying listing content failed:', err);
   }
-
-  app.listen(PORT, () => {
-    console.log(`Server running on port ${PORT}`);
-  });
 }
 
 start();

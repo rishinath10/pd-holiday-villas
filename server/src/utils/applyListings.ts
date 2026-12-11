@@ -12,7 +12,15 @@ import { listings, LISTING_CONTENT_VERSION } from '../data/listings.js';
 export async function applyListingContent(): Promise<void> {
   for (const { slug, ...content } of listings) {
     const res = await Villa.updateOne(
-      { slug, contentVersion: { $lt: LISTING_CONTENT_VERSION } },
+      // Villas stored before contentVersion existed have no such field at all,
+      // and $lt does not match a missing field.
+      {
+        slug,
+        $or: [
+          { contentVersion: { $lt: LISTING_CONTENT_VERSION } },
+          { contentVersion: { $exists: false } },
+        ],
+      },
       { $set: { ...content, contentVersion: LISTING_CONTENT_VERSION } }
     );
     if (res.modifiedCount) console.log(`Listing content v${LISTING_CONTENT_VERSION} applied: ${slug}`);

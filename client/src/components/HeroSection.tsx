@@ -4,6 +4,7 @@ import { Sparkles, ArrowRight, Waves, ShieldCheck, MapPin, Eye, MessageCircle, S
 import { useLanguage } from '../context/LanguageContext';
 import { trackWhatsAppClick } from '../lib/analytics';
 import type { Villa } from '../types';
+import { photoProps, thumbPhoto } from '../lib/images';
 
 interface Props {
   villas: Villa[];
@@ -91,14 +92,14 @@ export const HeroSection: React.FC<Props> = ({ villas, onExploreVillas, onOpenCo
               </div>
 
               <div className="relative aspect-[16/10] rounded-xl sm:rounded-2xl overflow-hidden shadow-inner group">
-                <img src={currentVilla.images[0]?.url} alt={currentVilla.images[0]?.alt || currentVilla.title} referrerPolicy="no-referrer" fetchPriority="high" decoding="async" className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" />
+                <img {...photoProps(currentVilla.images[0]?.url, '(min-width: 1024px) 420px, 80vw')} alt={currentVilla.images[0]?.alt || currentVilla.title} referrerPolicy="no-referrer" fetchPriority="high" decoding="async" className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/25 to-transparent" />
                 <div className="absolute top-2 left-2 px-2.5 py-1 rounded-full bg-emerald-600/95 text-white text-[10px] font-bold flex items-center gap-1 shadow-md border border-emerald-400/40">
                   <span>Direct Booking Savings</span>
                 </div>
                 <div className="absolute bottom-2 left-2 right-2 flex items-end justify-between gap-2">
                   <div className="min-w-0 flex-1">
-                    <h3 className="font-['League_Spartan',sans-serif] text-base sm:text-xl font-bold text-white leading-tight truncate">{currentVilla.title}</h3>
+                    <h2 className="font-['League_Spartan',sans-serif] text-base sm:text-xl font-bold text-white leading-tight truncate">{currentVilla.title}</h2>
                     <p className="text-[10.5px] text-white/80 flex items-center gap-1 mt-0.5 truncate"><MapPin className="w-3 h-3 text-[#FF7E5F] shrink-0" />{currentVilla.location}</p>
                   </div>
                   <div className="text-right shrink-0 bg-black/60 backdrop-blur-md px-2 py-1 rounded-xl border border-white/15">
@@ -120,7 +121,7 @@ export const HeroSection: React.FC<Props> = ({ villas, onExploreVillas, onOpenCo
                 <div className="grid grid-cols-5 gap-1.5">
                   {villas.map((v, idx) => (
                     <button key={v.slug} onClick={() => setActiveVillaIndex(idx)} aria-label={`Select ${v.title}`} className={`relative aspect-square rounded-lg sm:rounded-xl overflow-hidden transition-all duration-200 border-2 ${activeVillaIndex === idx ? 'border-[#FF7E5F] scale-105 shadow-md ring-2 ring-[#FF7E5F]/50' : 'border-white/20 opacity-60 hover:opacity-100'}`}>
-                      <img src={v.images[0]?.url} alt={v.images[0]?.alt || v.title} referrerPolicy="no-referrer" loading="lazy" decoding="async" className="w-full h-full object-cover" />
+                      <img src={thumbPhoto(v.images[0]?.url)} alt={v.images[0]?.alt || v.title} referrerPolicy="no-referrer" loading="lazy" decoding="async" className="w-full h-full object-cover" />
                     </button>
                   ))}
                 </div>

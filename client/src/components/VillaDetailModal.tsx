@@ -8,6 +8,7 @@ import { ratingText } from '../lib/rating';
 import { trackBookingStarted } from '../lib/analytics';
 import type { Villa, Booking } from '../types';
 import { useLanguage } from '../context/LanguageContext';
+import { photoProps } from '../lib/images';
 
 interface Props {
   villa: Villa | null;
@@ -145,7 +146,7 @@ export const VillaDetailModal: React.FC<Props> = ({ villa, isOpen, onClose, isFa
         <div className="flex-1 overflow-y-auto p-4 sm:p-6 space-y-6">
           {/* Gallery */}
           <div className="relative aspect-[16/9] rounded-2xl overflow-hidden bg-slate-100">
-            <img src={villa.images[galleryIndex]?.url} alt={villa.images[galleryIndex]?.alt || villa.title} referrerPolicy="no-referrer" className="w-full h-full object-cover" />
+            <img {...photoProps(villa.images[galleryIndex]?.url, '(min-width: 1024px) 900px, 100vw')} alt={villa.images[galleryIndex]?.alt || villa.title} referrerPolicy="no-referrer" className="w-full h-full object-cover" />
             {villa.images.length > 1 && (
               <>
                 <button type="button" aria-label="Previous photo" onClick={() => setGalleryIndex((i) => (i - 1 + villa.images.length) % villa.images.length)} className="absolute left-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-white/90 hover:bg-white shadow-md flex items-center justify-center"><ChevronLeft className="w-5 h-5" /></button>

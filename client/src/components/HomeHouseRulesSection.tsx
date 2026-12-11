@@ -49,7 +49,7 @@ export const HomeHouseRulesSection: React.FC<Props> = ({ onNavigateToRules }) =>
               onClick={onNavigateToRules}
               className="flex items-center justify-center gap-2 bg-white rounded-xl p-4 border border-dashed border-slate-200 hover:border-[#FF7E5F] hover:bg-[#FF7E5F]/5 transition-all group cursor-pointer"
             >
-              <span className="text-sm font-bold text-slate-400 group-hover:text-[#FF7E5F] transition-colors">+9 More Rules</span>
+              <span className="text-sm font-bold text-slate-500 group-hover:text-[#FF7E5F] transition-colors">+9 More Rules</span>
               <ArrowRight className="w-4 h-4 text-slate-400 group-hover:text-[#FF7E5F] transition-colors" />
             </button>
           </div>

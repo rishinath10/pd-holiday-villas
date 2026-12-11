@@ -16,7 +16,7 @@ export const OTAChannelsCarousel: React.FC = () => {
             </div>
             <div>
               <div className="flex flex-wrap items-center justify-center md:justify-start gap-2">
-                <span className="bg-[#2EB5B2] text-white text-[10px] sm:text-xs font-black uppercase tracking-widest px-2.5 py-0.5 rounded-full shadow-xs">
+                <span className="bg-[#006a68] text-white text-[10px] sm:text-xs font-black uppercase tracking-widest px-2.5 py-0.5 rounded-full shadow-xs">
                   Direct Guest Guarantee
                 </span>
                 <span className="text-emerald-300 text-xs font-bold flex items-center gap-1">

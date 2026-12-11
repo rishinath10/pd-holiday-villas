@@ -25,10 +25,10 @@ export const GuestExperiencesSection: React.FC<Props> = ({ onSelectVilla, villas
           <h2 className="font-['League_Spartan',sans-serif] text-2xl sm:text-4xl font-bold text-[#1A2A2B]">What Our Guests Say</h2>
         </div>
         <div className="hidden sm:flex items-center gap-2">
-          <button onClick={() => scroll('left')} className="w-9 h-9 rounded-full bg-white border border-slate-200 hover:border-[#FF7E5F] hover:bg-[#FF7E5F]/5 flex items-center justify-center transition-colors text-slate-500 hover:text-[#FF7E5F]">
+          <button onClick={() => scroll('left')} aria-label="Previous reviews" className="w-9 h-9 rounded-full bg-white border border-slate-200 hover:border-[#FF7E5F] hover:bg-[#FF7E5F]/5 flex items-center justify-center transition-colors text-slate-500 hover:text-[#FF7E5F]">
             <ChevronLeft className="w-4 h-4" />
           </button>
-          <button onClick={() => scroll('right')} className="w-9 h-9 rounded-full bg-white border border-slate-200 hover:border-[#FF7E5F] hover:bg-[#FF7E5F]/5 flex items-center justify-center transition-colors text-slate-500 hover:text-[#FF7E5F]">
+          <button onClick={() => scroll('right')} aria-label="Next reviews" className="w-9 h-9 rounded-full bg-white border border-slate-200 hover:border-[#FF7E5F] hover:bg-[#FF7E5F]/5 flex items-center justify-center transition-colors text-slate-500 hover:text-[#FF7E5F]">
             <ChevronRight className="w-4 h-4" />
           </button>
         </div>
@@ -43,10 +43,10 @@ export const GuestExperiencesSection: React.FC<Props> = ({ onSelectVilla, villas
             <div className="flex items-center gap-3 mb-3">
               <div aria-hidden="true" className="w-10 h-10 rounded-full bg-[#ffdad2] text-[#a53b22] font-bold flex items-center justify-center">{r.guestName.charAt(0)}</div>
               <div className="min-w-0 flex-1">
-                <h4 className="font-bold text-sm text-[#1A2A2B] truncate">{r.guestName}</h4>
+                <h3 className="font-bold text-sm text-[#1A2A2B] truncate">{r.guestName}</h3>
                 <p className="text-[11px] text-slate-500">Airbnb review · {r.reviewDate}</p>
               </div>
-              <div className="flex items-center gap-0.5" aria-label={`${r.rating} out of 5 stars`}>
+              <div className="flex items-center gap-0.5" role="img" aria-label={`${r.rating} out of 5 stars`}>
                 {Array.from({ length: 5 }, (_, i) => (
                   <Star key={i} className={`w-3 h-3 ${i < Math.round(r.rating) ? 'fill-[#FFB800] text-[#FFB800]' : 'text-slate-200'}`} />
                 ))}

@@ -112,17 +112,17 @@ export const AboutUsView: React.FC = () => {
         <div className="bg-gradient-to-br from-[#FFF9F5] to-[#ffdad2]/40 rounded-2xl p-5 border border-orange-100/70 mb-6">
           <div className="grid grid-cols-3 gap-3 text-center">
             <div>
-              <div className="text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-1">Via a platform</div>
+              <div className="text-[10px] font-bold uppercase tracking-wider text-slate-500 mb-1">Via a platform</div>
               <div className="font-['League_Spartan',sans-serif] text-xl font-bold text-slate-400 line-through">+18%</div>
               <div className="text-[11px] text-slate-500 mt-0.5">in added fees</div>
             </div>
             <div className="border-x border-orange-200/60">
-              <div className="text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-1">Booking here</div>
+              <div className="text-[10px] font-bold uppercase tracking-wider text-slate-500 mb-1">Booking here</div>
               <div className="font-['League_Spartan',sans-serif] text-xl font-bold text-[#a53b22]">0%</div>
               <div className="text-[11px] text-slate-500 mt-0.5">platform fee</div>
             </div>
             <div>
-              <div className="text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-1">On a 2-night stay</div>
+              <div className="text-[10px] font-bold uppercase tracking-wider text-slate-500 mb-1">On a 2-night stay</div>
               <div className="font-['League_Spartan',sans-serif] text-xl font-bold text-[#006a68]">RM430+</div>
               <div className="text-[11px] text-slate-500 mt-0.5">typically saved</div>
             </div>

@@ -3,6 +3,7 @@ import { ratingText } from '../lib/rating';
 import { X, Heart, Star, MapPin } from 'lucide-react';
 import { useModal } from '../hooks/useModal';
 import type { Villa } from '../types';
+import { thumbPhoto } from '../lib/images';
 
 interface Props {
   isOpen: boolean;
@@ -36,7 +37,7 @@ export const FavoritesDrawer: React.FC<Props> = ({ isOpen, onClose, favoriteVill
           ) : (
             favoriteVillas.map((v) => (
               <div key={v.slug} className="bg-white rounded-2xl p-3 border border-orange-100/50 shadow-soft flex gap-3">
-                <img src={v.images[0]?.url} alt={v.images[0]?.alt || v.title} referrerPolicy="no-referrer" loading="lazy" decoding="async" onClick={() => onSelectVilla(v)} className="w-20 h-20 rounded-xl object-cover cursor-pointer shrink-0" />
+                <img src={thumbPhoto(v.images[0]?.url)} alt={v.images[0]?.alt || v.title} referrerPolicy="no-referrer" loading="lazy" decoding="async" onClick={() => onSelectVilla(v)} className="w-20 h-20 rounded-xl object-cover cursor-pointer shrink-0" />
                 <div className="flex-1 min-w-0">
                   <h4 onClick={() => onSelectVilla(v)} className="font-bold text-sm cursor-pointer hover:text-[#FF7E5F] truncate">{v.title}</h4>
                   <p className="text-[11px] text-slate-500 flex items-center gap-1 mt-0.5"><MapPin className="w-3 h-3" />{v.location}</p>

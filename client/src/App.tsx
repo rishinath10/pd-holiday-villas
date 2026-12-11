@@ -185,7 +185,7 @@ export default function App() {
               </div>
             </div>
             <img
-              src="/icon.png"
+              src="/icon-144.webp"
               alt=""
               width={72}
               height={72}

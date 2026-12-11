@@ -9,6 +9,9 @@
     "preview": "vite preview"
   },
   "dependencies": {
+    "@fontsource-variable/dancing-script": "^5.3.1",
+    "@fontsource-variable/league-spartan": "^5.3.1",
+    "@fontsource/libre-baskerville": "^5.3.1",
     "@tailwindcss/vite": "^4.1.14",
     "@types/react": "^19.0.0",
     "@types/react-dom": "^19.0.0",
