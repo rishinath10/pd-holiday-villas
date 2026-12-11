@@ -18,7 +18,7 @@ export const Footer: React.FC<Props> = ({ onNavigateTab, onOpenContact, onOpenFa
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-6 sm:gap-8">
           <div className="col-span-2 sm:col-span-1 space-y-3">
             <div className="flex items-center gap-2">
-              <img src="/logo-sm.png" alt="PD Holiday Villas logo" width={40} height={40} className="w-10 h-10 rounded-xl shadow-md object-contain" />
+              <img src="/icon-144.webp" alt="PD Holiday Villas" width={40} height={40} className="w-10 h-10 rounded-xl shadow-md object-cover" />
               <div>
                 <span className="font-['League_Spartan',sans-serif] text-base font-bold tracking-tight block">PD HOLIDAY</span>
                 <span className="font-['Dancing_Script',cursive] text-sm text-[#2EB5B2]">Villas</span>
@@ -35,8 +35,8 @@ export const Footer: React.FC<Props> = ({ onNavigateTab, onOpenContact, onOpenFa
                 { label: t.nav.villas, icon: Building2, tab: 'villas' },
                 { label: t.nav.about, icon: Compass, tab: 'about' },
               ].map(({ label, icon: Icon, tab }) => (
-                <button key={tab} onClick={() => onNavigateTab(tab)} className="flex items-center gap-2 py-1.5 text-sm text-white/70 hover:text-white transition-colors w-full text-left">
-                  <Icon className="w-3.5 h-3.5" />{label}
+                <button key={tab} onClick={() => onNavigateTab(tab)} className="flex items-center gap-2 py-1.5 text-left text-sm text-white/70 hover:text-white transition-colors w-full text-left">
+                  <Icon className="w-3.5 h-3.5 shrink-0" />{label}
                 </button>
               ))}
             </div>
@@ -50,8 +50,8 @@ export const Footer: React.FC<Props> = ({ onNavigateTab, onOpenContact, onOpenFa
                 { label: t.nav.rules, icon: ScrollText, action: () => onNavigateTab('rules') },
                 { label: t.nav.savedVillas, icon: Heart, action: onOpenFavorites },
               ].map(({ label, icon: Icon, action }) => (
-                <button key={label} onClick={action} className="flex items-center gap-2 py-1.5 text-sm text-white/70 hover:text-white transition-colors w-full text-left">
-                  <Icon className="w-3.5 h-3.5" />{label}
+                <button key={label} onClick={action} className="flex items-center gap-2 py-1.5 text-left text-sm text-white/70 hover:text-white transition-colors w-full text-left">
+                  <Icon className="w-3.5 h-3.5 shrink-0" />{label}
                 </button>
               ))}
             </div>
@@ -60,10 +60,10 @@ export const Footer: React.FC<Props> = ({ onNavigateTab, onOpenContact, onOpenFa
           <div className="space-y-3">
             <h4 className="text-xs font-bold uppercase tracking-wider text-white/40">Contact & Legal</h4>
             <div className="space-y-2">
-              <button onClick={onOpenContact} className="flex items-center gap-2 py-1.5 text-sm text-white/70 hover:text-white transition-colors"><MessageCircle className="w-3.5 h-3.5" />{t.nav.contact}</button>
-              <button onClick={() => onNavigateTab('aboutus')} className="flex items-center gap-2 py-1.5 text-sm text-white/70 hover:text-white transition-colors"><Building2 className="w-3.5 h-3.5" />About Us</button>
-              <button onClick={() => onNavigateTab('privacy')} className="flex items-center gap-2 py-1.5 text-sm text-white/70 hover:text-white transition-colors"><Shield className="w-3.5 h-3.5" />Privacy Policy</button>
-              <button onClick={() => onNavigateTab('terms')} className="flex items-center gap-2 py-1.5 text-sm text-white/70 hover:text-white transition-colors"><ScrollText className="w-3.5 h-3.5" />Terms & Conditions</button>
+              <button onClick={onOpenContact} className="flex items-center gap-2 py-1.5 text-left text-sm text-white/70 hover:text-white transition-colors"><MessageCircle className="w-3.5 h-3.5 shrink-0" />{t.nav.contact}</button>
+              <button onClick={() => onNavigateTab('aboutus')} className="flex items-center gap-2 py-1.5 text-left text-sm text-white/70 hover:text-white transition-colors"><Building2 className="w-3.5 h-3.5 shrink-0" />About Us</button>
+              <button onClick={() => onNavigateTab('privacy')} className="flex items-center gap-2 py-1.5 text-left text-sm text-white/70 hover:text-white transition-colors"><Shield className="w-3.5 h-3.5 shrink-0" />Privacy Policy</button>
+              <button onClick={() => onNavigateTab('terms')} className="flex items-center gap-2 py-1.5 text-left text-sm text-white/70 hover:text-white transition-colors"><ScrollText className="w-3.5 h-3.5 shrink-0" />Terms & Conditions</button>
               <button onClick={onOpenAdmin} className="flex items-center gap-2 text-sm text-white/40 hover:text-white/70 transition-colors text-[11px]"><Shield className="w-3 h-3" />Admin</button>
             </div>
           </div>
