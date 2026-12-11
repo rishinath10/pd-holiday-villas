@@ -137,19 +137,18 @@ export const HouseRulesView: React.FC<Props> = ({ onOpenContact, onExploreVillas
     {
       id: 'smoking-pets',
       category: 'smoking',
-      title: language === 'ms' ? 'Zon Bebas Asap & Polisi Haiwan Peliharaan' : '100% Smoke-Free Indoors & Pet Policy',
+      title: language === 'ms' ? 'Zon Bebas Asap & Tiada Haiwan Peliharaan' : '100% Smoke-Free Indoors & No Pets',
       subtitle: language === 'ms' ? 'Menjaga udara segar dan keselesaan tetamu seterusnya' : 'Preserving pristine indoor air quality & hypoallergenic linens',
       icon: Ban,
       color: 'red',
       dos: [
         language === 'ms' ? 'Merokok / vape HANYA dibenarkan di kawasan luar (taman & teres tepi pantai)' : 'Smoking & vaping permitted ONLY in outdoor gardens, terraces, and patio pergolas',
-        language === 'ms' ? 'Gunakan bekas abu rokok (ashtray) yang disediakan dan buang dengan selamat' : 'Dispose of cigarette butts responsibly inside provided outdoor ashtrays',
-        language === 'ms' ? 'Minta kebenaran terlebih dahulu daripada Jeff jika ingin membawa haiwan peliharaan terlatih' : 'Request written pre-approval from Manager Jeff for small well-trained pets'
+        language === 'ms' ? 'Gunakan bekas abu rokok (ashtray) yang disediakan dan buang dengan selamat' : 'Dispose of cigarette butts responsibly inside provided outdoor ashtrays'
       ],
       donts: [
         language === 'ms' ? 'Dilarang merokok, vape, atau menghisap shisha di dalam mana-mana bilik tidur atau ruang tamu' : 'STRICTLY NO smoking, vaping, or shisha anywhere inside the villa bedrooms or living room',
         language === 'ms' ? 'Denda pembersihan ozon udara RM 500 akan dikenakan jika dikesan bau asap di dalam rumah' : 'An automatic RM 500 deep-cleansing fee applies if indoor smoking is detected',
-        language === 'ms' ? 'Dilarang membiarkan haiwan naik ke atas tilam, sofa, atau masuk ke dalam kolam renang' : 'No pets on beds, couches, or swimming in the pool'
+        language === 'ms' ? 'Haiwan peliharaan tidak dibenarkan di mana-mana vila' : 'No pets allowed in any of our villas'
       ],
       note: language === 'ms'
         ? 'Polisi ini bagi memastikan tetamu yang menghidap asma atau alergi dapat bercuti dengan selamat.'

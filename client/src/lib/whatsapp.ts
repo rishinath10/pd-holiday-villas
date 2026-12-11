@@ -36,8 +36,8 @@ export function guestBookingMessage(b: Booking): string {
     `*Nights:* ${b.nights}`,
     `*Guests:* ${b.guests}`,
     '',
-    `Stay: ${rm(b.totalPrice - b.cleaningFee)}`,
-    `Cleaning fee: ${rm(b.cleaningFee)}`,
+    // Older bookings may carry a cleaning fee; new ones do not.
+    ...(b.cleaningFee ? [`Stay: ${rm(b.totalPrice - b.cleaningFee)}`, `Cleaning fee: ${rm(b.cleaningFee)}`] : []),
     `*Total: ${rm(b.totalPrice)}*`,
     `Refundable security deposit: ${rm(b.securityDeposit)}`,
     '',

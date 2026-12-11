@@ -199,7 +199,7 @@ export async function renderLlmsTxt(): Promise<string> {
     '- Confirming opens WhatsApp with the booking summary (dates, guests, total, deposit).',
     '- The dates are held for 48 hours while the host arranges payment, then confirmed.',
     `- [Message the host on WhatsApp](https://wa.me/${WHATSAPP.replace(/\D/g, '')}) (${WHATSAPP}). Usually replies within 15 minutes.`,
-    '- Prices are per night for the whole villa, in Malaysian ringgit (RM). Weekdays and normal weekends are charged the base rate; the night before a public holiday and the Friday and Saturday nights of long weekends are charged the peak rate. A cleaning fee and a refundable security deposit apply.',
+    '- Prices are per night for the whole villa, in Malaysian ringgit (RM). Weekdays and normal weekends are charged the base rate; the night before a public holiday and the Friday and Saturday nights of long weekends are charged the peak rate. There is no cleaning fee; a refundable security deposit applies. No pets are allowed in any villa.',
     '',
     '## Villas',
     '',

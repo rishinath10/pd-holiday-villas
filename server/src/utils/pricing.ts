@@ -2,7 +2,8 @@ import DatePrice from '../models/DatePrice.js';
 import { Types } from 'mongoose';
 import { startOfUTCDay } from './validate.js';
 
-export const CLEANING_FEE = 50;
+// No cleaning fee is charged. Kept as a field on bookings for older records.
+export const CLEANING_FEE = 0;
 
 export interface QuoteResult {
   nights: number;

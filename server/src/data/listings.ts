@@ -12,7 +12,7 @@
  * contentVersion is older, once.
  */
 
-export const LISTING_CONTENT_VERSION = 5;
+export const LISTING_CONTENT_VERSION = 6;
 
 const HOST = {
   name: 'PD Holiday Villas',
@@ -158,14 +158,14 @@ export const listings: ListingContent[] = [
     slug: 'sounds-of-the-sea-seafront-villa',
     title: 'Sound of the Sea Seafront Villa',
     tagline: 'Seaside villa with breathtaking ocean and sunset views, beach access, a private pool and sea-view terraces.',
-    description: 'Seaside villa with ocean views, beach access, private pool and BBQ. Pets welcome.',
+    description: 'Seaside villa with ocean views, beach access, private pool and BBQ.',
     fullDescription:
       'Nestled along the coastline, Sound of the Sea offers breathtaking ocean views, beach access, sunset views and real comfort. ' +
       'Each room blends modern amenities with coastal charm, giving you a retreat for relaxation. ' +
       'Swim in the private pool set in a big lawn above the sea, cook in the fully equipped kitchen or fire up the BBQ, and enjoy your meals on the sea-view terrace. ' +
       'Perfect for family holidays, romantic getaways or exclusive events. Glory Beach Resort’s park is about a 10-minute walk away.',
     category: 'Ocean View',
-    badgeCategory: 'SEA VIEW · PETS WELCOME',
+    badgeCategory: 'SEA VIEW · PRIVATE POOL',
     sleepsCount: 16,
     bedrooms: 4,
     bathrooms: 4,
@@ -178,7 +178,7 @@ export const listings: ListingContent[] = [
       'Beach access from the property', 'Private pool', 'Sea-view balcony and terraces', 'BBQ grill and utensils',
       'Fully equipped kitchen with cooking basics', 'Freezer', 'Bread maker', 'Air conditioning and ceiling fans', 'TV',
       'Free Wi-Fi and ethernet connection', 'Dedicated workspace', 'Hair dryer', 'Iron and drying rack', 'Wardrobe and hangers',
-      'Fire extinguisher', 'First aid kit', 'Free parking on premises', 'Pets allowed (1 maximum)', 'Host greets you',
+      'Fire extinguisher', 'First aid kit', 'Free parking on premises', 'Host greets you',
     ],
     highlights: [
       'Ocean and sunset views from the terraces and balcony',
@@ -188,7 +188,7 @@ export const listings: ListingContent[] = [
     ],
     houseRules: [
       'Quiet hours 11:00 PM – 7:00 AM',
-      'Pets allowed, 1 maximum',
+      'No pets',
       'The villa has stairs',
       'Commercial photography and filming allowed',
       DEPOSIT_NOTE(1000),

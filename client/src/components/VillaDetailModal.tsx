@@ -61,22 +61,26 @@ export const VillaDetailModal: React.FC<Props> = ({ villa, isOpen, onClose, isFa
     if (capacity && guests > capacity) setGuests(capacity);
   }, [capacity, guests]);
 
-  const cleaningFee = 50;
-
-  const { nights, totalPrice } = useMemo(() => {
-    if (!villa || !checkIn || !checkOut) return { nights: 0, totalPrice: 0 };
+  // Nights grouped by rate, so peak nights show as their own line.
+  const { nights, totalPrice, rateLines } = useMemo(() => {
+    const none = { nights: 0, totalPrice: 0, rateLines: [] as { price: number; count: number }[] };
+    if (!villa || !checkIn || !checkOut) return none;
 
     const start = new Date(`${checkIn}T00:00:00Z`);
     const end = new Date(`${checkOut}T00:00:00Z`);
     const nightCount = Math.round((end.getTime() - start.getTime()) / 86400000);
-    if (nightCount < 1) return { nights: 0, totalPrice: 0 };
+    if (nightCount < 1) return none;
 
     let nightly = 0;
+    const byRate = new Map<number, number>();
     for (let i = 0; i < nightCount; i++) {
       const day = new Date(start.getTime() + i * 86400000).toISOString().slice(0, 10);
-      nightly += datePrices[day] ?? villa.pricePerNight;
+      const price = datePrices[day] ?? villa.pricePerNight;
+      nightly += price;
+      byRate.set(price, (byRate.get(price) ?? 0) + 1);
     }
-    return { nights: nightCount, totalPrice: nightly + cleaningFee };
+    const rateLines = [...byRate].map(([price, count]) => ({ price, count })).sort((a, b) => a.price - b.price);
+    return { nights: nightCount, totalPrice: nightly, rateLines };
   }, [villa, checkIn, checkOut, datePrices]);
 
   if (!isOpen || !villa) return null;
@@ -281,8 +285,13 @@ export const VillaDetailModal: React.FC<Props> = ({ villa, isOpen, onClose, isFa
             {/* Price breakdown */}
             {nights > 0 && (
               <div className="bg-[#FFF9F5] rounded-2xl p-4 border border-orange-100/50 space-y-2 text-sm">
-                <div className="flex justify-between"><span>RM{villa.pricePerNight} x {nights} nights</span><span>RM{villa.pricePerNight * nights}</span></div>
-                <div className="flex justify-between"><span>Cleaning fee</span><span>RM{cleaningFee}</span></div>
+                {rateLines.map(({ price, count }) => (
+                  <div key={price} className="flex justify-between">
+                    <span>RM{price.toLocaleString()} x {count} {count === 1 ? 'night' : 'nights'}{price > villa.pricePerNight ? ' (peak)' : ''}</span>
+                    <span>RM{(price * count).toLocaleString()}</span>
+                  </div>
+                ))}
+                <div className="flex justify-between text-emerald-600 font-bold"><span>Cleaning fee</span><span>RM 0</span></div>
                 <div className="flex justify-between text-emerald-600 font-bold"><span>Platform fee</span><span>RM 0 (FREE)</span></div>
                 <div className="flex justify-between border-t border-slate-100 pt-2 text-base font-bold"><span>Total</span><span>RM{totalPrice.toLocaleString()}</span></div>
                 <div className="flex items-center gap-1.5 text-xs text-slate-500"><ShieldCheck className="w-3.5 h-3.5 text-emerald-500" />Security deposit: RM{villa.securityDeposit} (100% refundable)</div>
