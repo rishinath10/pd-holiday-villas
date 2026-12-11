@@ -73,8 +73,8 @@ export const AboutUsView: React.FC = () => {
             The result is five distinct properties along the{' '}
             <strong className="text-[#1A2A2B] font-semibold">Port Dickson</strong> coast, each
             beachfront or a short walk from the sand — from Bird&rsquo;s Nest, a private
-            Balinese-inspired bungalow for families of up to 12, to The Bay, a seafront villa
-            built for gatherings of 30.
+            Balinese-inspired bungalow for families of up to 14, to The Bay, a seafront villa
+            built for gatherings of 26.
           </p>
           <p>
             We host every stay ourselves. Manager Jeff and the team handle enquiries directly,

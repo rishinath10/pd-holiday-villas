@@ -43,7 +43,7 @@ const PAGE_TITLES: Record<string, string> = {
 // with the title rather than staying pinned to the homepage copy.
 const PAGE_DESCRIPTIONS: Record<string, string> = {
   home: 'Book direct and save 18%. 5 authentic Balinese-inspired private pool & beachfront holiday villas in Port Dickson, Negeri Sembilan, Malaysia. 0% platform fee.',
-  villas: 'Browse all 5 Balinese-inspired holiday villas in Port Dickson — private pools, beachfront access, sleeps 4 to 12. Direct rates from RM1200 per night.',
+  villas: 'Browse all 5 Balinese-inspired holiday villas in Port Dickson — private pools, beachfront access, sleeps 14 to 26. Direct rates from RM1500 per night.',
   about: 'A local guide to Port Dickson: Teluk Kemang, Cape Rachado, Blue Lagoon, beaches, food and things to do near our villas.',
   stories: 'Travel stories and guest experiences from our Balinese-inspired beach villas in Port Dickson.',
   rules: 'House rules for PD Holiday Villas — check-in times, pool safety, guest limits, and our cancellation policy.',

@@ -1,5 +1,6 @@
 import fs from 'fs';
 import Villa, { IVilla } from '../models/Villa.js';
+import { RATES } from '../data/pricing.js';
 
 /**
  * The site is a client-rendered React app, so without this the HTML that
@@ -33,6 +34,10 @@ const small = (url: string) => {
 };
 
 const rm = (n: number) => `RM${Math.round(n).toLocaleString('en-MY')}`;
+const peakNote = (v: IVilla) => {
+  const peak = RATES[v.slug]?.peak;
+  return peak && peak !== v.pricePerNight ? ` (${rm(peak)} on long weekends and public holidays)` : '';
+};
 
 // The site shows a score only from 3 reviews up; match that here.
 const ratingLine = (v: IVilla) =>
@@ -140,7 +145,7 @@ function bodyHtml(villas: IVilla[]): string {
 <p>${esc(v.tagline)}</p>
 <ul>
 <li>Sleeps up to ${v.sleepsCount} guests · ${v.bedrooms} bedrooms · ${v.bathrooms} bathrooms${v.bedsSummary ? ` · ${esc(v.bedsSummary)}` : ''}</li>
-<li>From ${rm(v.pricePerNight)} per night${v.securityDeposit ? ` · refundable security deposit ${rm(v.securityDeposit)}` : ''}</li>
+<li>From ${rm(v.pricePerNight)} per night${peakNote(v)}${v.securityDeposit ? ` · refundable security deposit ${rm(v.securityDeposit)}` : ''}</li>
 <li>Rating: ${esc(ratingLine(v))}</li>
 <li>Location: ${esc(v.location)} · ${esc(v.distanceToBeach)}</li>
 ${v.checkInTime ? `<li>Check-in ${esc(v.checkInTime)} · check-out ${esc(v.checkOutTime)}</li>` : ''}
@@ -186,7 +191,7 @@ export async function renderLlmsTxt(): Promise<string> {
   const lines = [
     '# PD Holiday Villas',
     '',
-    `> ${villas.length} private pool and beach holiday villas in Port Dickson, Negeri Sembilan, Malaysia, rented as whole houses to families and groups of 12 to 30. Booked direct with the host on WhatsApp, with no platform fee.`,
+    `> ${villas.length} private pool and beach holiday villas in Port Dickson, Negeri Sembilan, Malaysia, rented as whole houses to families and groups of 14 to 26. Booked direct with the host on WhatsApp, with no platform fee.`,
     '',
     '## How booking works',
     '',
@@ -194,7 +199,7 @@ export async function renderLlmsTxt(): Promise<string> {
     '- Confirming opens WhatsApp with the booking summary (dates, guests, total, deposit).',
     '- The dates are held for 48 hours while the host arranges payment, then confirmed.',
     `- [Message the host on WhatsApp](https://wa.me/${WHATSAPP.replace(/\D/g, '')}) (${WHATSAPP}). Usually replies within 15 minutes.`,
-    '- Prices are per night for the whole villa, in Malaysian ringgit (RM). A cleaning fee and a refundable security deposit apply.',
+    '- Prices are per night for the whole villa, in Malaysian ringgit (RM). Weekdays and normal weekends are charged the base rate; the night before a public holiday and the Friday and Saturday nights of long weekends are charged the peak rate. A cleaning fee and a refundable security deposit apply.',
     '',
     '## Villas',
     '',
@@ -204,7 +209,7 @@ export async function renderLlmsTxt(): Promise<string> {
     lines.push(`- [${v.title} on the website](${SITE_URL}/#${v.slug})${v.airbnbUrl ? ` · [Airbnb listing and reviews](${v.airbnbUrl})` : ''}`, '');
     lines.push(`${v.tagline}`, '');
     lines.push(`- Sleeps up to ${v.sleepsCount} guests; ${v.bedrooms} bedrooms; ${v.bathrooms} bathrooms${v.bedsSummary ? `; ${v.bedsSummary}` : ''}`);
-    lines.push(`- From ${rm(v.pricePerNight)} per night${v.securityDeposit ? `; refundable security deposit ${rm(v.securityDeposit)}` : ''}`);
+    lines.push(`- From ${rm(v.pricePerNight)} per night${peakNote(v)}${v.securityDeposit ? `; refundable security deposit ${rm(v.securityDeposit)}` : ''}`);
     lines.push(`- Rating: ${ratingLine(v)}`);
     lines.push(`- Location: ${v.location}; ${v.distanceToBeach}`);
     if (v.checkInTime) lines.push(`- Check-in ${v.checkInTime}; check-out ${v.checkOutTime}`);

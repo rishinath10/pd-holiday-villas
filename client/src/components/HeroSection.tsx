@@ -54,8 +54,8 @@ export const HeroSection: React.FC<Props> = ({ villas, onExploreVillas, onOpenCo
 
             <p className="text-[13px] sm:text-base text-white/90 font-medium leading-relaxed max-w-xl">
               {language === 'ms'
-                ? 'Tempah terus 5 buah vila peribadi di Port Dickson — tepi pantai atau beberapa minit ke pantai, setiap satu dengan kolam renang sendiri. Sesuai untuk keluarga dan kumpulan 12 hingga 30 orang.'
-                : 'Book direct for 5 private holiday villas in Port Dickson — beachfront or a short walk from the sand, each with its own pool. Made for families and groups of 12 to 30.'}
+                ? 'Tempah terus 5 buah vila peribadi di Port Dickson — tepi pantai atau beberapa minit ke pantai, setiap satu dengan kolam renang sendiri. Sesuai untuk keluarga dan kumpulan 14 hingga 26 orang.'
+                : 'Book direct for 5 private holiday villas in Port Dickson — beachfront or a short walk from the sand, each with its own pool. Made for families and groups of 14 to 26.'}
             </p>
 
             <div className="grid grid-cols-3 gap-1.5 sm:gap-2.5 pt-0.5">

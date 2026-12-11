@@ -11,6 +11,7 @@ import { fileURLToPath } from 'url';
 import publicRoutes from './routes/public.js';
 import adminRoutes from './routes/admin.js';
 import { applyListingContent } from './utils/applyListings.js';
+import { applyPricing } from './utils/applyPricing.js';
 import { renderShell, renderLlmsTxt, renderSitemap } from './utils/seo.js';
 
 const __filename = fileURLToPath(import.meta.url);
@@ -181,6 +182,11 @@ async function start() {
     await applyListingContent();
   } catch (err) {
     console.error('Applying listing content failed:', err);
+  }
+  try {
+    await applyPricing();
+  } catch (err) {
+    console.error('Applying pricing failed:', err);
   }
 }
 

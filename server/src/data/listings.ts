@@ -12,7 +12,7 @@
  * contentVersion is older, once.
  */
 
-export const LISTING_CONTENT_VERSION = 1;
+export const LISTING_CONTENT_VERSION = 2;
 
 const HOST = {
   name: 'PD Holiday Villas',
@@ -65,15 +65,15 @@ export const listings: ListingContent[] = [
     slug: 'the-bay-beachfront-villa',
     title: 'The Bay Beachfront Villa',
     tagline: 'Private seafront villa with direct beach access, a big pool with a children’s section, and room for large family gatherings.',
-    description: 'Private seafront villa with direct beach access, pool and BBQ area. Ideal for large groups of 30–35.',
+    description: 'Private seafront villa with direct beach access, pool and BBQ area. Sleeps up to 26.',
     fullDescription:
       'The Bay is a private seafront holiday villa with direct access to the beach — the perfect place for families and friends looking for an action-packed or relaxing coastal escape. ' +
       'It is a truly exclusive holiday home, suitable for large family gatherings and small events, with an amazing Port Dickson sea view. ' +
       'The private pool has a separate children’s section, and the covered seafront BBQ and dining area seats a big group. ' +
-      'A community park is right outside, and the PD Clock Tower area is about an 8-minute walk away. Ideal for a group size of 30–35 pax.',
+      'A community park is right outside, and the PD Clock Tower area is about an 8-minute walk away. Sleeps up to 26 guests.',
     category: 'Beachfront',
-    badgeCategory: 'SEAFRONT · UP TO 30 PAX',
-    sleepsCount: 30,
+    badgeCategory: 'SEAFRONT · UP TO 26 PAX',
+    sleepsCount: 26,
     bedrooms: 5,
     bathrooms: 7,
     bedsSummary: '',
@@ -109,14 +109,14 @@ export const listings: ListingContent[] = [
     slug: 'bella-vista-beachfront-villa',
     title: 'Bella Vista Beachfront Villa',
     tagline: 'Beachfront villa on Port Dickson’s coastline with a deep private pool, fenced garden and outdoor kitchen.',
-    description: 'Beachfront villa with private pool, fenced garden and outdoor kitchen. Accommodates 24.',
+    description: 'Beachfront villa with private pool, fenced garden and outdoor kitchen. Accommodates 26.',
     fullDescription:
       'Situated along Port Dickson’s coastline, Bella Vista is the perfect place for families and friends seeking an action-packed or relaxing coastal escape. ' +
       'It is a truly exclusive holiday home, suitable for large family gatherings and small events, with Port Dickson beach as the backdrop. ' +
-      'The private pool sits in a fully fenced garden alongside an outdoor kitchen and BBQ area, and the villa has six bedrooms with 11 beds. Accommodates 24 pax.',
+      'The private pool sits in a fully fenced garden alongside an outdoor kitchen and BBQ area, and the villa has six bedrooms with 11 beds. Accommodates 26 pax.',
     category: 'Beachfront',
-    badgeCategory: 'BEACHFRONT · UP TO 24 PAX',
-    sleepsCount: 24,
+    badgeCategory: 'BEACHFRONT · UP TO 26 PAX',
+    sleepsCount: 26,
     bedrooms: 6,
     bathrooms: 6,
     bedsSummary: '11 beds across 6 bedrooms',
@@ -259,7 +259,7 @@ export const listings: ListingContent[] = [
       'Privacy assured — you have the entire bungalow. The PD Clock Tower Recreation Centre is about a 5-minute walk away.',
     category: 'Private Pool',
     badgeCategory: 'BALINESE BUNGALOW',
-    sleepsCount: 12,
+    sleepsCount: 14,
     bedrooms: 4,
     bathrooms: 4,
     bedsSummary: 'Beds: 1 king, 3 queen, plus floor mattresses',

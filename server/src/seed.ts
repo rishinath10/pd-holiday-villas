@@ -5,16 +5,13 @@ import crypto from 'crypto';
 import Villa from './models/Villa.js';
 import AdminUser from './models/AdminUser.js';
 import { listings, LISTING_CONTENT_VERSION } from './data/listings.js';
+import { RATES } from './data/pricing.js';
 
-// Starting nightly rates for a fresh database only. Live prices are managed
-// in the admin dashboard and are never overwritten by a deploy.
-const STARTING_PRICES: Record<string, number> = {
-  'the-bay-beachfront-villa': 3200,
-  'bella-vista-beachfront-villa': 2800,
-  'sounds-of-the-sea-seafront-villa': 2200,
-  'nuri-holiday-villa': 1200,
-  'birds-nest-holiday-villa': 1200,
-};
+// Starting nightly rates for a fresh database only: the base (weekday and
+// normal weekend) rate from data/pricing.ts.
+const STARTING_PRICES: Record<string, number> = Object.fromEntries(
+  Object.entries(RATES).map(([slug, r]) => [slug, r.base])
+);
 
 const villasData = listings.map((l) => ({
   ...l,

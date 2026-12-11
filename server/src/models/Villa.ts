@@ -43,6 +43,7 @@ export interface IVilla extends Document {
   checkOutTime?: string;
   airbnbUrl?: string;
   contentVersion: number;
+  pricingVersion: number;
   icalImportUrls: IIcalSource[];
   icalExportToken: string;
   createdAt: Date;
@@ -93,6 +94,7 @@ const villaSchema = new Schema<IVilla>(
     airbnbUrl: String,
     // Which version of data/listings.ts was last written to this villa.
     contentVersion: { type: Number, default: 0 },
+    pricingVersion: { type: Number, default: 0 },
     icalImportUrls: [
       {
         source: { type: String, enum: ['airbnb', 'booking.com', 'agoda', 'other'] },
