@@ -12,7 +12,7 @@
  * contentVersion is older, once.
  */
 
-export const LISTING_CONTENT_VERSION = 4;
+export const LISTING_CONTENT_VERSION = 5;
 
 const HOST = {
   name: 'PD Holiday Villas',
@@ -21,11 +21,14 @@ const HOST = {
   responseRate: 'Usually replies within 15 mins',
 };
 
-/** Photos live in client/public/villas/<slug>/NN.webp, in the host's Airbnb order. */
-function photos(slug: string, title: string, count: number, coverIndex = 1) {
+/**
+ * Photos live in client/public/villas/<folder>/NN.webp (plus sm/ and xs/ copies).
+ * Photos are cached for a year, so a replaced gallery goes in a new folder.
+ */
+function photos(folder: string, title: string, count: number, coverIndex = 1) {
   const order = [coverIndex, ...Array.from({ length: count }, (_, i) => i + 1).filter((n) => n !== coverIndex)];
   return order.map((n, i) => ({
-    url: `/villas/${slug}/${String(n).padStart(2, '0')}.webp`,
+    url: `/villas/${folder}/${String(n).padStart(2, '0')}.webp`,
     alt: `${title}, photo ${i + 1} of ${count}`,
   }));
 }
@@ -216,7 +219,7 @@ export const listings: ListingContent[] = [
     rating: 4.68,
     reviewsCount: 59,
     securityDeposit: 500,
-    images: photos('nuri-holiday-villa', 'The Nuri Holiday Villa', 50, 20),
+    images: photos('nuri-holiday-villa-2026', 'The Nuri Holiday Villa', 39),
     amenities: [
       'Private pool', 'Poolside gazebo', 'Private fenced garden', 'BBQ grill', 'Patio or balcony',
       'Kitchen with refrigerator, microwave and cooking basics', 'Air conditioning', 'TV', 'Free Wi-Fi', 'Dedicated workspace',
@@ -266,7 +269,7 @@ export const listings: ListingContent[] = [
     rating: 4.65,
     reviewsCount: 68,
     securityDeposit: 500,
-    images: photos('birds-nest-holiday-villa', 'Bird’s Nest Holiday Villa', 54),
+    images: photos('birds-nest-holiday-villa-2026', 'Bird’s Nest Holiday Villa', 48),
     amenities: [
       'Private pool', 'Landscaped garden', 'Patio or balcony', 'Kitchen with cooking basics, dishes and cutlery',
       '42" HDTV with Netflix', 'Air conditioning', 'Free Wi-Fi', 'Dedicated workspace', 'Towels, bed linen and toiletries',
