@@ -194,10 +194,10 @@ export default function App() {
           </div>
 
           <div className="space-y-1.5">
-            <p className="font-['EB_Garamond',serif] text-2xl font-bold tracking-tight text-[#1A2A2B]">
+            <p className="font-['League_Spartan',sans-serif] text-2xl font-bold tracking-tight text-[#1A2A2B]">
               PD Holiday Villas
             </p>
-            <p className="font-['Jost',sans-serif] text-[13px] text-[#1A2A2B]/45 font-medium tracking-wide">
+            <p className="font-['Libre_Baskerville',serif] text-[13px] text-[#1A2A2B]/45 font-medium tracking-wide">
               Preparing your seaside escape
             </p>
           </div>
@@ -209,7 +209,7 @@ export default function App() {
   }
 
   return (
-    <div className="min-h-screen w-full max-w-full overflow-x-hidden bg-[#eafdff] text-[#1A2A2B] font-['Jost',sans-serif] antialiased flex flex-col justify-between selection:bg-[#FF7E5F] selection:text-white">
+    <div className="min-h-screen w-full max-w-full overflow-x-hidden bg-[#eafdff] text-[#1A2A2B] font-['Libre_Baskerville',serif] antialiased flex flex-col justify-between selection:bg-[#FF7E5F] selection:text-white">
       <Navbar
         activeTab={activeTab}
         setActiveTab={navigateTo}

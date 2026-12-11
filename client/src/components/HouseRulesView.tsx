@@ -231,11 +231,11 @@ export const HouseRulesView: React.FC<Props> = ({ onOpenContact, onExploreVillas
             <span>{language === 'ms' ? 'PANDUAN & PERATURAN VILA KAMI' : 'OUR VILLAS GUEST GUIDELINES & HOUSE RULES'}</span>
           </div>
 
-          <h1 className="font-['EB_Garamond',serif] text-3xl sm:text-5xl lg:text-6xl font-bold tracking-tight leading-[1.1]">
+          <h1 className="font-['League_Spartan',sans-serif] text-3xl sm:text-5xl lg:text-6xl font-bold tracking-tight leading-[1.1]">
             {language === 'ms' ? 'Peraturan Rumah & Panduan Penginapan' : 'House Rules & Guest Etiquette'}
           </h1>
 
-          <p className="font-['Jost',sans-serif] text-sm sm:text-base text-white/90 font-medium leading-relaxed max-w-2xl">
+          <p className="font-['Libre_Baskerville',serif] text-sm sm:text-base text-white/90 font-medium leading-relaxed max-w-2xl">
             {language === 'ms'
               ? 'Panduan ringkas dan telus untuk memastikan percutian anda sekeluarga berjalan lancar, selamat, dan mengekalkan keindahan serta ketenangan vila tepi pantai Port Dickson.'
               : 'Our straightforward, transparent house rules designed to ensure a safe, tranquil, and delightful seaside vacation for you, your group, and our coastal neighborhood.'}
@@ -265,7 +265,7 @@ export const HouseRulesView: React.FC<Props> = ({ onOpenContact, onExploreVillas
           <div className="pt-3 flex flex-wrap items-center gap-3">
             <button
               onClick={handleShareRules}
-              className="px-5 py-2.5 rounded-full bg-white text-[#1A2A2B] hover:bg-orange-50 font-['Jost',sans-serif] text-xs sm:text-sm font-bold shadow-md hover:shadow-lg transition-all flex items-center gap-2 min-h-[42px]"
+              className="px-5 py-2.5 rounded-full bg-white text-[#1A2A2B] hover:bg-orange-50 font-['Libre_Baskerville',serif] text-xs sm:text-sm font-bold shadow-md hover:shadow-lg transition-all flex items-center gap-2 min-h-[42px]"
             >
               <Share2 className="w-4 h-4 text-[#FF7E5F]" />
               <span>{copied ? (language === 'ms' ? '✓ Disalin ke Papan Keratan!' : '✓ Copied to Clipboard!') : (language === 'ms' ? 'Salin Ringkasan untuk Rombongan' : 'Share Rules with Travel Group')}</span>
@@ -275,7 +275,7 @@ export const HouseRulesView: React.FC<Props> = ({ onOpenContact, onExploreVillas
               href="https://wa.me/60123552585?text=Hello%20Manager%20Jeff%2C%20I%20have%20a%20question%20regarding%20the%20House%20Rules%20at%20PD%20Holiday%20Villas."
               target="_blank"
               rel="noopener noreferrer"
-              className="px-5 py-2.5 rounded-full bg-[#2EB5B2] hover:bg-[#006a68] text-white font-['Jost',sans-serif] text-xs sm:text-sm font-bold shadow-md transition-all flex items-center gap-2 min-h-[42px]"
+              className="px-5 py-2.5 rounded-full bg-[#2EB5B2] hover:bg-[#006a68] text-white font-['Libre_Baskerville',serif] text-xs sm:text-sm font-bold shadow-md transition-all flex items-center gap-2 min-h-[42px]"
             >
               <MessageCircle className="w-4 h-4" />
               <span>{language === 'ms' ? 'Tanya Jeff di WhatsApp' : 'Ask Jeff on WhatsApp'}</span>
@@ -335,10 +335,10 @@ export const HouseRulesView: React.FC<Props> = ({ onOpenContact, onExploreVillas
                     <IconComponent className="w-5 h-5" />
                   </div>
                   <div className="flex-1 min-w-0">
-                    <h3 className="font-['EB_Garamond',serif] text-xl font-bold text-[#1A2A2B] leading-tight">
+                    <h3 className="font-['League_Spartan',sans-serif] text-xl font-bold text-[#1A2A2B] leading-tight">
                       {rule.title}
                     </h3>
-                    <p className="font-['Jost',sans-serif] text-xs text-slate-500 font-medium mt-0.5">
+                    <p className="font-['Libre_Baskerville',serif] text-xs text-slate-500 font-medium mt-0.5">
                       {rule.subtitle}
                     </p>
                   </div>
@@ -393,7 +393,7 @@ export const HouseRulesView: React.FC<Props> = ({ onOpenContact, onExploreVillas
             <PhoneCall className="w-3.5 h-3.5" />
             <span>{language === 'ms' ? 'Bantuan & Kecemasan 24/7' : '24/7 Guest Assistance & Care'}</span>
           </div>
-          <h3 className="font-['EB_Garamond',serif] text-2xl font-bold text-[#1A2A2B]">
+          <h3 className="font-['League_Spartan',sans-serif] text-2xl font-bold text-[#1A2A2B]">
             {language === 'ms' ? 'Perlukan Bantuan Semasa Menginap?' : 'Need Assistance During Your Stay?'}
           </h3>
           <p className="text-xs sm:text-sm text-slate-600 font-medium leading-relaxed">
@@ -408,7 +408,7 @@ export const HouseRulesView: React.FC<Props> = ({ onOpenContact, onExploreVillas
             href="https://wa.me/60123552585?text=Hello%20Manager%20Jeff%2C%20I%20am%20at%20PD%20Holiday%20Villas%20and%20need%20some%20assistance."
             target="_blank"
             rel="noopener noreferrer"
-            className="w-full sm:w-auto px-6 py-3.5 rounded-full bg-[#25D366] hover:bg-[#1EBE5D] text-white font-['Jost',sans-serif] text-xs sm:text-sm font-bold shadow-md hover:shadow-lg transition-all flex items-center justify-center gap-2 min-h-[46px]"
+            className="w-full sm:w-auto px-6 py-3.5 rounded-full bg-[#25D366] hover:bg-[#1EBE5D] text-white font-['Libre_Baskerville',serif] text-xs sm:text-sm font-bold shadow-md hover:shadow-lg transition-all flex items-center justify-center gap-2 min-h-[46px]"
           >
             <MessageCircle className="w-4 h-4" />
             <span>WhatsApp Jeff (+60 12-355 2585)</span>
@@ -417,7 +417,7 @@ export const HouseRulesView: React.FC<Props> = ({ onOpenContact, onExploreVillas
           {onExploreVillas && (
             <button
               onClick={onExploreVillas}
-              className="w-full sm:w-auto px-6 py-3.5 rounded-full bg-[#FF7E5F] hover:bg-[#a53b22] text-white font-['Jost',sans-serif] text-xs sm:text-sm font-bold shadow-md hover:shadow-lg transition-all flex items-center justify-center gap-2 min-h-[46px]"
+              className="w-full sm:w-auto px-6 py-3.5 rounded-full bg-[#FF7E5F] hover:bg-[#a53b22] text-white font-['Libre_Baskerville',serif] text-xs sm:text-sm font-bold shadow-md hover:shadow-lg transition-all flex items-center justify-center gap-2 min-h-[46px]"
             >
               <span>{language === 'ms' ? 'Lihat Vila Kami' : 'Explore Our Villas'}</span>
             </button>

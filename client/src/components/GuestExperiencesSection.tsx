@@ -22,7 +22,7 @@ export const GuestExperiencesSection: React.FC<Props> = ({ onSelectVilla, villas
       <div className="flex items-end justify-between mb-6 sm:mb-8">
         <div>
           <span className="inline-block px-4 py-1.5 rounded-full bg-[#def1f4] text-[#006a68] text-[10px] sm:text-xs font-bold uppercase tracking-wider mb-3">Airbnb Guest Reviews</span>
-          <h2 className="font-['EB_Garamond',serif] text-2xl sm:text-4xl font-bold text-[#1A2A2B]">What Our Guests Say</h2>
+          <h2 className="font-['League_Spartan',sans-serif] text-2xl sm:text-4xl font-bold text-[#1A2A2B]">What Our Guests Say</h2>
         </div>
         <div className="hidden sm:flex items-center gap-2">
           <button onClick={() => scroll('left')} className="w-9 h-9 rounded-full bg-white border border-slate-200 hover:border-[#FF7E5F] hover:bg-[#FF7E5F]/5 flex items-center justify-center transition-colors text-slate-500 hover:text-[#FF7E5F]">

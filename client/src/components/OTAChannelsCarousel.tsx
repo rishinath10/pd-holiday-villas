@@ -3,7 +3,7 @@ import { ShieldCheck, Sparkles, CheckCircle2, Percent, Zap } from 'lucide-react'
 
 export const OTAChannelsCarousel: React.FC = () => {
   return (
-    <section className="w-full px-3 sm:px-6 lg:px-8 max-w-7xl mx-auto select-none font-['Jost',sans-serif] space-y-4 sm:space-y-5">
+    <section className="w-full px-3 sm:px-6 lg:px-8 max-w-7xl mx-auto select-none font-['Libre_Baskerville',serif] space-y-4 sm:space-y-5">
       {/* 0% Service & Platform Fees Direct Booking Banner */}
       <div className="relative overflow-hidden rounded-3xl bg-gradient-to-r from-[#103752] via-[#0b4d58] to-[#125B6C] p-4 sm:p-6 text-white shadow-xl border border-teal-500/20">
         <div className="absolute -right-12 -top-12 w-48 h-48 rounded-full bg-[#FF7E5F]/20 blur-2xl pointer-events-none" />
@@ -23,7 +23,7 @@ export const OTAChannelsCarousel: React.FC = () => {
                   <CheckCircle2 className="w-3.5 h-3.5" /> Best Rate Guaranteed
                 </span>
               </div>
-              <h3 className="font-['EB_Garamond',serif] text-xl sm:text-2xl md:text-3xl font-bold tracking-tight text-white mt-1">
+              <h3 className="font-['League_Spartan',sans-serif] text-xl sm:text-2xl md:text-3xl font-bold tracking-tight text-white mt-1">
                 0% Service & Platform Fees &bull; Book Direct & Save
               </h3>
               <p className="text-xs sm:text-sm text-teal-100/90 font-medium max-w-xl mt-0.5">
@@ -74,7 +74,7 @@ export const OTAChannelsCarousel: React.FC = () => {
                   </svg>
                   <div>
                     <div className="flex items-center gap-1.5">
-                      <span className="font-['Jost',sans-serif] font-black text-base tracking-tight text-[#FF5A5F]">airbnb</span>
+                      <span className="font-['Libre_Baskerville',serif] font-black text-base tracking-tight text-[#FF5A5F]">airbnb</span>
                                           </div>
                     <div className="text-[11px] text-slate-500 font-medium">4.7 ★ average · 157 reviews</div>
                   </div>
@@ -85,7 +85,7 @@ export const OTAChannelsCarousel: React.FC = () => {
                   <div className="w-8 h-8 rounded-lg bg-[#003580] flex items-center justify-center text-white font-black text-base shadow-xs shrink-0">B.</div>
                   <div>
                     <div className="flex items-center gap-1.5">
-                      <span className="font-['Jost',sans-serif] font-black text-base tracking-tight text-[#003580]">Booking<span className="text-[#00BAF2]">.com</span></span>
+                      <span className="font-['Libre_Baskerville',serif] font-black text-base tracking-tight text-[#003580]">Booking<span className="text-[#00BAF2]">.com</span></span>
                     </div>
                     <div className="text-[11px] text-slate-500 font-medium">Also listed on Booking.com</div>
                   </div>
@@ -102,7 +102,7 @@ export const OTAChannelsCarousel: React.FC = () => {
                   </div>
                   <div>
                     <div className="flex items-center gap-1.5">
-                      <span className="font-['Jost',sans-serif] font-black text-base tracking-tight text-[#002D62] lowercase">agoda</span>
+                      <span className="font-['Libre_Baskerville',serif] font-black text-base tracking-tight text-[#002D62] lowercase">agoda</span>
                       <span className="text-[9px] font-extrabold bg-teal-100 text-teal-800 px-1.5 py-0.5 rounded uppercase">Choice</span>
                     </div>
                     <div className="text-[11px] text-slate-500 font-medium">Top Villa Host 2026</div>

@@ -36,7 +36,7 @@ export const AboutUsView: React.FC = () => {
         <span className="inline-block px-3 py-1 rounded-full bg-[#def1f4] text-[#006a68] text-[10px] font-bold uppercase tracking-wider mb-4">
           About Us
         </span>
-        <h1 className="font-['EB_Garamond',serif] text-3xl sm:text-4xl font-bold text-[#1A2A2B] mb-4">
+        <h1 className="font-['League_Spartan',sans-serif] text-3xl sm:text-4xl font-bold text-[#1A2A2B] mb-4">
           {COMPANY.registeredName}
         </h1>
         <p className="text-base text-slate-600 leading-relaxed">
@@ -50,7 +50,7 @@ export const AboutUsView: React.FC = () => {
           {STATS.map(({ icon: Icon, value, label }) => (
             <div key={label} className="bg-[#FFF9F5] rounded-2xl p-3.5 border border-orange-100/60">
               <Icon className="w-4 h-4 text-[#FF7E5F] mb-1.5" />
-              <div className="font-['EB_Garamond',serif] text-lg font-bold text-[#1A2A2B] leading-tight">{value}</div>
+              <div className="font-['League_Spartan',sans-serif] text-lg font-bold text-[#1A2A2B] leading-tight">{value}</div>
               <div className="text-[11px] text-slate-500 font-medium">{label}</div>
             </div>
           ))}
@@ -59,7 +59,7 @@ export const AboutUsView: React.FC = () => {
 
       {/* Our story */}
       <div className="bg-white rounded-3xl p-6 sm:p-10 shadow-soft border border-slate-100">
-        <h2 className="font-['EB_Garamond',serif] text-2xl font-bold text-[#1A2A2B] mb-5">Our Story</h2>
+        <h2 className="font-['League_Spartan',sans-serif] text-2xl font-bold text-[#1A2A2B] mb-5">Our Story</h2>
 
         <div className="space-y-4 text-sm text-slate-600 leading-relaxed">
           <p>
@@ -101,7 +101,7 @@ export const AboutUsView: React.FC = () => {
 
       {/* Why book direct */}
       <div className="bg-white rounded-3xl p-6 sm:p-10 shadow-soft border border-slate-100">
-        <h2 className="font-['EB_Garamond',serif] text-2xl font-bold text-[#1A2A2B] mb-3">Why Book Direct</h2>
+        <h2 className="font-['League_Spartan',sans-serif] text-2xl font-bold text-[#1A2A2B] mb-3">Why Book Direct</h2>
         <p className="text-sm text-slate-600 leading-relaxed mb-6">
           Our villas are listed on Airbnb, Booking.com, and Agoda, and you are welcome to book
           through any of them. But those platforms add commission and service fees of roughly
@@ -113,17 +113,17 @@ export const AboutUsView: React.FC = () => {
           <div className="grid grid-cols-3 gap-3 text-center">
             <div>
               <div className="text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-1">Via a platform</div>
-              <div className="font-['EB_Garamond',serif] text-xl font-bold text-slate-400 line-through">+18%</div>
+              <div className="font-['League_Spartan',sans-serif] text-xl font-bold text-slate-400 line-through">+18%</div>
               <div className="text-[11px] text-slate-500 mt-0.5">in added fees</div>
             </div>
             <div className="border-x border-orange-200/60">
               <div className="text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-1">Booking here</div>
-              <div className="font-['EB_Garamond',serif] text-xl font-bold text-[#a53b22]">0%</div>
+              <div className="font-['League_Spartan',sans-serif] text-xl font-bold text-[#a53b22]">0%</div>
               <div className="text-[11px] text-slate-500 mt-0.5">platform fee</div>
             </div>
             <div>
               <div className="text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-1">On a 2-night stay</div>
-              <div className="font-['EB_Garamond',serif] text-xl font-bold text-[#006a68]">RM430+</div>
+              <div className="font-['League_Spartan',sans-serif] text-xl font-bold text-[#006a68]">RM430+</div>
               <div className="text-[11px] text-slate-500 mt-0.5">typically saved</div>
             </div>
           </div>
@@ -146,7 +146,7 @@ export const AboutUsView: React.FC = () => {
 
       {/* Company details */}
       <div className="bg-white rounded-3xl p-6 sm:p-10 shadow-soft border border-slate-100">
-        <h2 className="font-['EB_Garamond',serif] text-2xl font-bold text-[#1A2A2B] mb-5">Company Details</h2>
+        <h2 className="font-['League_Spartan',sans-serif] text-2xl font-bold text-[#1A2A2B] mb-5">Company Details</h2>
 
         <dl className="divide-y divide-slate-100 text-sm">
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-1 sm:gap-4 py-3">

@@ -1,8 +1,8 @@
 @import "tailwindcss";
 
 @theme {
-  --font-display: 'EB Garamond', 'Cormorant Garamond', Garamond, serif;
-  --font-body: 'Jost', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-display: 'League Spartan', 'Helvetica Neue', Arial, sans-serif;
+  --font-body: 'Libre Baskerville', Georgia, 'Times New Roman', serif;
   --font-script: 'Dancing Script', cursive;
   --color-sunset-coral: #FF7E5F;
   --color-sunset-deep: #a53b22;

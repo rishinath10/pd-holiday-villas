@@ -31,7 +31,7 @@ export const BookingConfirmationModal: React.FC<Props> = ({ booking, isOpen, onC
           <div className="w-16 h-16 rounded-full bg-emerald-100 flex items-center justify-center mx-auto">
             <CheckCircle className="w-8 h-8 text-emerald-600" />
           </div>
-          <h2 className="font-['EB_Garamond',serif] text-2xl font-bold text-[#1A2A2B]">Your dates are on hold</h2>
+          <h2 className="font-['League_Spartan',sans-serif] text-2xl font-bold text-[#1A2A2B]">Your dates are on hold</h2>
           <p className="text-sm text-slate-600">We’ve held these dates for you for {PENDING_HOLD_HOURS} hours. Send your booking summary on WhatsApp and we’ll reply with payment details to confirm it.</p>
 
           <div className="bg-white rounded-2xl p-4 border border-orange-100/50 text-left space-y-3">
