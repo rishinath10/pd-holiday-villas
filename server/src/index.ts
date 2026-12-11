@@ -121,9 +121,24 @@ if (isProd) {
     },
   }));
 
-  app.get('*', async (_req, res) => {
-    res.setHeader('Cache-Control', 'no-cache');
-    res.type('html').send(await renderShell(indexPath));
+  // The app has a single page at "/": navigation is in-page tabs. Other paths
+  // still show the app (so an old link is not a dead end) but answer 404, so
+  // crawlers and agents do not index URLs that do not exist.
+  app.get('*', async (req, res, next) => {
+    try {
+      res.setHeader('Cache-Control', 'no-cache');
+      res.setHeader('Vary', 'Accept');
+      res.setHeader('Link', '</llms.txt>; rel="alternate"; type="text/markdown"');
+      const isHome = req.path === '/';
+      // Agents that ask for Markdown get the same content without the HTML.
+      if (isHome && req.accepts(['text/html', 'text/markdown']) === 'text/markdown') {
+        res.type('text/markdown; charset=utf-8').send(await renderLlmsTxt());
+        return;
+      }
+      res.status(isHome ? 200 : 404).type('html').send(await renderShell(indexPath));
+    } catch (err) {
+      next(err);
+    }
   });
 }
 

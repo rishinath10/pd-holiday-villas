@@ -75,6 +75,34 @@ function villaJsonLd(v: IVilla) {
   };
 }
 
+function organizationJsonLd() {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'Organization',
+    '@id': `${SITE_URL}/#organization`,
+    name: 'PD Holiday Villas',
+    url: `${SITE_URL}/`,
+    logo: `${SITE_URL}/logo-md.png`,
+    image: `${SITE_URL}/villas/the-bay-beachfront-villa/09.webp`,
+    description: 'Private pool and beach holiday villas in Port Dickson, Negeri Sembilan, Malaysia, booked direct with the host.',
+    telephone: WHATSAPP,
+    address: {
+      '@type': 'PostalAddress',
+      addressLocality: 'Port Dickson',
+      addressRegion: 'Negeri Sembilan',
+      addressCountry: 'MY',
+    },
+    areaServed: 'Port Dickson, Malaysia',
+    contactPoint: {
+      '@type': 'ContactPoint',
+      contactType: 'reservations',
+      telephone: WHATSAPP,
+      url: `https://wa.me/${WHATSAPP.replace(/\D/g, '')}`,
+      availableLanguage: ['English', 'Malay'],
+    },
+  };
+}
+
 function headHtml(villas: IVilla[]): string {
   const parts: string[] = [];
   const hero = villas[0]?.images[0]?.url;
@@ -96,6 +124,7 @@ function headHtml(villas: IVilla[]): string {
     };
     parts.push(`<script type="application/ld+json">${jsonForScript(list)}</script>`);
   }
+  parts.push(`<script type="application/ld+json">${jsonForScript(organizationJsonLd())}</script>`);
   return parts.join('\n    ');
 }
 
@@ -164,7 +193,7 @@ export async function renderLlmsTxt(): Promise<string> {
     `- Pick a villa and dates at ${SITE_URL}/ and enter your details.`,
     '- Confirming opens WhatsApp with the booking summary (dates, guests, total, deposit).',
     '- The dates are held for 48 hours while the host arranges payment, then confirmed.',
-    `- Host WhatsApp: ${WHATSAPP}. Usually replies within 15 minutes.`,
+    `- [Message the host on WhatsApp](https://wa.me/${WHATSAPP.replace(/\D/g, '')}) (${WHATSAPP}). Usually replies within 15 minutes.`,
     '- Prices are per night for the whole villa, in Malaysian ringgit (RM). A cleaning fee and a refundable security deposit apply.',
     '',
     '## Villas',
@@ -172,6 +201,7 @@ export async function renderLlmsTxt(): Promise<string> {
   ];
   for (const v of villas) {
     lines.push(`### ${v.title}`, '');
+    lines.push(`- [${v.title} on the website](${SITE_URL}/#${v.slug})${v.airbnbUrl ? ` · [Airbnb listing and reviews](${v.airbnbUrl})` : ''}`, '');
     lines.push(`${v.tagline}`, '');
     lines.push(`- Sleeps up to ${v.sleepsCount} guests; ${v.bedrooms} bedrooms; ${v.bathrooms} bathrooms${v.bedsSummary ? `; ${v.bedsSummary}` : ''}`);
     lines.push(`- From ${rm(v.pricePerNight)} per night${v.securityDeposit ? `; refundable security deposit ${rm(v.securityDeposit)}` : ''}`);
@@ -180,11 +210,16 @@ export async function renderLlmsTxt(): Promise<string> {
     if (v.checkInTime) lines.push(`- Check-in ${v.checkInTime}; check-out ${v.checkOutTime}`);
     if (v.amenities.length) lines.push(`- Amenities: ${v.amenities.join(', ')}`);
     if (v.houseRules?.length) lines.push(`- House rules: ${v.houseRules.join(' ')}`);
-    if (v.airbnbUrl) lines.push(`- Airbnb listing and reviews: ${v.airbnbUrl}`);
-    if (v.images[0]) lines.push(`- Photo: ${abs(v.images[0].url)}`);
+    if (v.images[0]) lines.push(`- [Photo](${abs(v.images[0].url)})`);
     lines.push('', v.description, '');
   }
-  lines.push('## Links', '', `- Website: ${SITE_URL}/`, `- Sitemap: ${SITE_URL}/sitemap.xml`, '');
+  lines.push(
+    '## Links',
+    '',
+    `- [Website and booking](${SITE_URL}/): villas, live availability calendar and booking form`,
+    `- [Sitemap](${SITE_URL}/sitemap.xml)`,
+    ''
+  );
   return lines.join('\n');
 }
 
